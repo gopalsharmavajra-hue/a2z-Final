@@ -69,13 +69,29 @@ const imageMap: Record<string, string> = {
 };
 
 export default function Home() {
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    message: ""
+  });
 
-  const filteredProjects = activeCategory === "All" 
-    ? featuredProjects 
-    : featuredProjects.filter(p => p.category === activeCategory);
+  const handleWhatsAppRedirect = (e: React.FormEvent) => {
+    e.preventDefault();
+    const { name, phone, email, message } = formData;
+    
+    // Validate required fields
+    if (!name || !phone) {
+      alert("Please fill in your Name and Phone number");
+      return;
+    }
+
+    const text = `*New Consultation Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Email:* ${email}\n*Message:* ${message}`;
+    const encodedText = encodeURIComponent(text);
+    const whatsappUrl = `https://wa.me/919724599462?text=${encodedText}`;
+    
+    window.open(whatsappUrl, '_blank');
+  };
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -116,6 +132,7 @@ export default function Home() {
             <Button
               size="lg"
               className="rounded-full h-14 px-8 text-base bg-white text-black hover:bg-white/90 transition-all hover:scale-105"
+              onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Explore Services
             </Button>
@@ -123,6 +140,7 @@ export default function Home() {
               size="lg"
               variant="outline"
               className="rounded-full h-14 px-8 text-base border-white text-white hover:bg-white/10 hover:text-white hover:border-white transition-all hover:scale-105"
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Get a Quote
             </Button>
@@ -360,8 +378,8 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="relative max-w-6xl mx-auto">
-            {/* Wavy Line SVG (Desktop) */}
+          <div className="relative max-w-7xl mx-auto">
+            {/* Wavy Line SVG (Desktop) - Adjusted for 5 steps */}
             <svg 
               className="hidden lg:block absolute top-12 left-0 w-full h-[150px] -z-10 text-border" 
               viewBox="0 0 1200 150" 
@@ -369,7 +387,7 @@ export default function Home() {
               preserveAspectRatio="none"
             >
               <path 
-                d="M0,20 C150,20 150,130 300,130 C450,130 450,20 600,20 C750,20 750,130 900,130 C1050,130 1050,20 1200,20" 
+                d="M0,20 C100,20 100,130 240,130 C380,130 380,20 480,20 C580,20 580,130 720,130 C860,130 860,20 960,20 C1060,20 1060,130 1200,130" 
                 stroke="currentColor" 
                 strokeWidth="2" 
                 strokeDasharray="8 8"
@@ -377,7 +395,7 @@ export default function Home() {
               />
             </svg>
 
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-8 relative">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 relative">
               {[
                 { 
                   id: "01", 
@@ -388,24 +406,31 @@ export default function Home() {
                 },
                 { 
                   id: "02", 
-                  title: "Design & 3D", 
-                  desc: "We create detailed layouts and photorealistic 3D renders to visualize the outcome.", 
-                  icon: PenTool,
+                  title: "Site Visit", 
+                  desc: "Our experts visit your location to measure and understand the spatial dynamics.", 
+                  icon: MapPin,
                   mt: "lg:mt-28" 
                 },
                 { 
                   id: "03", 
-                  title: "Execution", 
-                  desc: "Our skilled craftsmen bring the approved design to life with precision and quality.", 
-                  icon: Hammer,
+                  title: "Design & 3D", 
+                  desc: "We create detailed layouts and photorealistic 3D renders to visualize the outcome.", 
+                  icon: PenTool,
                   mt: "lg:mt-0" 
                 },
                 { 
                   id: "04", 
+                  title: "Execution", 
+                  desc: "Our skilled craftsmen bring the approved design to life with precision and quality.", 
+                  icon: Hammer,
+                  mt: "lg:mt-28" 
+                },
+                { 
+                  id: "05", 
                   title: "Handover", 
                   desc: "We deliver your finished space, clean, polished, and ready for you to enjoy.", 
                   icon: Key,
-                  mt: "lg:mt-28" 
+                  mt: "lg:mt-0" 
                 },
               ].map((step, i) => (
                 <div key={i} className={cn("flex flex-col relative", step.mt)}>
@@ -481,27 +506,47 @@ export default function Home() {
                 </p>
               </div>
 
-              <form className="space-y-4">
+              <form className="space-y-4" onSubmit={handleWhatsAppRedirect}>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                      <label className="text-sm font-medium">Name</label>
-                     <Input placeholder="John Doe" />
+                     <Input 
+                       placeholder="John Doe" 
+                       value={formData.name}
+                       onChange={(e) => setFormData({...formData, name: e.target.value})}
+                       required
+                     />
                   </div>
                   <div className="space-y-2">
                      <label className="text-sm font-medium">Phone</label>
-                     <Input placeholder="+91 98765 43210" />
+                     <Input 
+                       placeholder="+91 98765 43210" 
+                       value={formData.phone}
+                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                       required
+                     />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Email</label>
-                  <Input type="email" placeholder="john@example.com" />
+                  <Input 
+                    type="email" 
+                    placeholder="john@example.com" 
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Message</label>
-                  <Textarea placeholder="Tell us about your project requirements..." className="min-h-[120px]" />
+                  <Textarea 
+                    placeholder="Tell us about your project requirements..." 
+                    className="min-h-[120px]" 
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                  />
                 </div>
-                <Button size="lg" className="w-full bg-primary text-white hover:bg-primary/90">
-                  Send Message
+                <Button type="submit" size="lg" className="w-full bg-primary text-white hover:bg-primary/90">
+                  Send Message via WhatsApp
                 </Button>
               </form>
 
