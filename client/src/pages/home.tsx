@@ -283,15 +283,15 @@ export default function Home() {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     
-                    {/* Always visible overlay (gradient) */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
-                      <span className="text-primary text-xs font-bold uppercase tracking-widest mb-1">
+                    {/* Always visible overlay (gradient) - Increased opacity for better text visibility */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 flex flex-col justify-end p-6">
+                      <span className="text-primary text-xs font-bold uppercase tracking-widest mb-1 drop-shadow-md">
                         {project.category}
                       </span>
-                      <h3 className="text-white text-xl font-serif mb-2">
+                      <h3 className="text-white text-xl font-serif mb-2 drop-shadow-md">
                         {project.title}
                       </h3>
-                      <div className="flex items-center gap-2 text-white/80 text-sm group-hover:text-white transition-colors">
+                      <div className="flex items-center gap-2 text-white text-sm font-medium drop-shadow-md">
                         View Project <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
@@ -349,57 +349,80 @@ export default function Home() {
       </section>
 
       {/* 6. PROJECT WORKFLOW */}
-      <section id="process" className="py-24">
-        <div className="container px-4 md:px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-serif mb-4">How We Work</h2>
-            <p className="text-muted-foreground">From concept to reality in simple steps.</p>
+      <section id="process" className="py-24 bg-background overflow-hidden">
+        <div className="container px-4 md:px-6 mx-auto">
+          <div className="mb-20">
+            <span className="text-primary text-xs font-bold uppercase tracking-widest mb-2 block">
+              How It Works
+            </span>
+            <h2 className="text-4xl md:text-5xl font-serif mb-4">
+              Guiding You Through <br/> Our Design Process
+            </h2>
           </div>
 
-          <div className="relative">
-            {/* Connecting Line (Desktop) */}
-            <div className="hidden lg:block absolute top-12 left-[12.5%] right-[12.5%] h-0.5 bg-border/50 -z-10" />
+          <div className="relative max-w-6xl mx-auto">
+            {/* Wavy Line SVG (Desktop) */}
+            <svg 
+              className="hidden lg:block absolute top-12 left-0 w-full h-[150px] -z-10 text-border" 
+              viewBox="0 0 1200 150" 
+              fill="none" 
+              preserveAspectRatio="none"
+            >
+              <path 
+                d="M0,20 C150,20 150,130 300,130 C450,130 450,20 600,20 C750,20 750,130 900,130 C1050,130 1050,20 1200,20" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeDasharray="8 8"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-              {workflowSteps.slice(0, 4).map((step, i) => (
-                <div key={i} className="flex flex-col items-center text-center group relative">
-                  {/* Mobile Connecting Line (Vertical) */}
-                  {i < 3 && (
-                     <div className="md:hidden absolute top-24 bottom-[-3rem] w-0.5 bg-border/50 left-1/2 -translate-x-1/2 -z-10" />
-                  )}
-                  
-                  <div className="w-24 h-24 rounded-full bg-background border-4 border-secondary/20 flex items-center justify-center mb-6 group-hover:border-primary transition-colors duration-300 relative shadow-sm">
-                     <span className="text-3xl font-serif text-muted-foreground/10 font-bold absolute">0{i + 1}</span>
-                     {i === 0 && <Calendar className="h-8 w-8 text-primary relative z-10" />}
-                     {i === 1 && <MapPin className="h-8 w-8 text-primary relative z-10" />}
-                     {i === 2 && <PenTool className="h-8 w-8 text-primary relative z-10" />}
-                     {i === 3 && <Box className="h-8 w-8 text-primary relative z-10" />}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-8 relative">
+              {[
+                { 
+                  id: "01", 
+                  title: "Consultation", 
+                  desc: "Scheduling appointment with us is simple and the first step to your dream space.", 
+                  icon: Calendar,
+                  mt: "lg:mt-0" 
+                },
+                { 
+                  id: "02", 
+                  title: "Design & 3D", 
+                  desc: "We create detailed layouts and photorealistic 3D renders to visualize the outcome.", 
+                  icon: PenTool,
+                  mt: "lg:mt-28" 
+                },
+                { 
+                  id: "03", 
+                  title: "Execution", 
+                  desc: "Our skilled craftsmen bring the approved design to life with precision and quality.", 
+                  icon: Hammer,
+                  mt: "lg:mt-0" 
+                },
+                { 
+                  id: "04", 
+                  title: "Handover", 
+                  desc: "We deliver your finished space, clean, polished, and ready for you to enjoy.", 
+                  icon: Key,
+                  mt: "lg:mt-28" 
+                },
+              ].map((step, i) => (
+                <div key={i} className={cn("flex flex-col relative", step.mt)}>
+                  {/* Number Box */}
+                  <div className="w-20 h-20 md:w-24 md:h-24 bg-primary rounded-xl flex items-center justify-center text-primary-foreground font-serif text-3xl md:text-4xl font-medium shadow-lg mb-6 z-10 mx-auto lg:mx-0">
+                    {step.id}
                   </div>
-                  <h3 className="font-serif text-lg font-bold mb-2">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground max-w-[200px]">{step.description}</p>
-                </div>
-              ))}
-            </div>
-            
-            {/* Second Row for remaining steps if any, or just keep it simple with 4 main steps for visual clarity as requested "process like" often implies a linear flow */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mt-12 lg:mt-16">
-               <div className="hidden lg:block absolute top-[calc(100%-11rem)] left-[12.5%] right-[12.5%] h-0.5 bg-border/50 -z-10" />
-               {workflowSteps.slice(4, 8).map((step, i) => (
-                <div key={i + 4} className="flex flex-col items-center text-center group relative">
-                   {/* Mobile Connecting Line (Vertical) */}
-                  {i < 3 && (
-                     <div className="md:hidden absolute top-24 bottom-[-3rem] w-0.5 bg-border/50 left-1/2 -translate-x-1/2 -z-10" />
-                  )}
                   
-                  <div className="w-24 h-24 rounded-full bg-background border-4 border-secondary/20 flex items-center justify-center mb-6 group-hover:border-primary transition-colors duration-300 relative shadow-sm">
-                     <span className="text-3xl font-serif text-muted-foreground/10 font-bold absolute">0{i + 5}</span>
-                     {i === 0 && <span className="text-primary font-serif text-2xl relative z-10">Mt</span>} {/* Material */}
-                     {i === 1 && <Hammer className="h-8 w-8 text-primary relative z-10" />} {/* Execution */}
-                     {i === 2 && <Check className="h-8 w-8 text-primary relative z-10" />} {/* Quality */}
-                     {i === 3 && <Key className="h-8 w-8 text-primary relative z-10" />} {/* Handover */}
+                  {/* Content */}
+                  <div className="text-center lg:text-left">
+                    <h3 className="text-xl font-serif font-bold mb-3 flex items-center justify-center lg:justify-start gap-2">
+                       {step.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto lg:mx-0">
+                      {step.desc}
+                    </p>
                   </div>
-                  <h3 className="font-serif text-lg font-bold mb-2">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground max-w-[200px]">{step.description}</p>
                 </div>
               ))}
             </div>
