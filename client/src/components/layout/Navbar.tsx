@@ -19,9 +19,12 @@ export function Navbar() {
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "Services", href: "#services" },
-    { name: "Projects", href: "#projects" },
     { name: "About", href: "#about" },
+    { name: "Services", href: "#services" },
+    { name: "Portfolio", href: "#portfolio" },
+    { name: "Process", href: "#process" },
+    { name: "Testimonials", href: "#testimonials" },
+    { name: "Gallery", href: "#gallery" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -30,31 +33,29 @@ export function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
         isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-sm py-4 border-border/40"
+          ? "bg-background/95 backdrop-blur-md shadow-sm py-3 border-border/40"
           : "bg-transparent py-6"
       )}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/">
-          <a className="flex flex-col">
+        <Link href="/" className="flex flex-col">
             <span className={cn(
-              "font-serif text-2xl font-bold tracking-tight transition-colors",
+              "font-serif text-xl md:text-2xl font-bold tracking-tight transition-colors",
               isScrolled ? "text-foreground" : "text-white"
             )}>
               A to Z
             </span>
             <span className={cn(
-              "text-[0.65rem] uppercase tracking-widest font-medium transition-colors",
+              "text-[0.6rem] md:text-[0.65rem] uppercase tracking-widest font-medium transition-colors",
               isScrolled ? "text-muted-foreground" : "text-white/80"
             )}>
-              Home Decor & Solution
+              Home Décor & Home Solution
             </span>
-          </a>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -73,26 +74,26 @@ export function Navbar() {
         {/* CTA & Mobile Menu */}
         <div className="flex items-center gap-4">
           <Button 
-            className="hidden md:flex bg-primary hover:bg-primary/90 text-white rounded-none px-6"
+            className="hidden lg:flex bg-primary hover:bg-primary/90 text-white rounded-full px-6"
             asChild
           >
-            <a href="#contact">Book Consultation</a>
+            <a href="#contact">Get Free Consultation</a>
           </Button>
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden text-foreground">
+              <Button variant="ghost" size="icon" className="lg:hidden text-foreground">
                 <Menu className={cn("h-6 w-6", isScrolled ? "text-foreground" : "text-white")} />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <div className="flex flex-col gap-8 mt-10">
+              <div className="flex flex-col gap-6 mt-10">
                 <div className="flex flex-col gap-4">
                   {navLinks.map((link) => (
                     <a
                       key={link.name}
                       href={link.href}
-                      className="text-lg font-medium hover:text-primary transition-colors"
+                      className="text-lg font-medium hover:text-primary transition-colors border-b border-border/50 pb-2"
                     >
                       {link.name}
                     </a>

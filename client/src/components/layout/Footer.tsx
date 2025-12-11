@@ -10,15 +10,14 @@ export function Footer() {
           <div className="space-y-6">
             <div>
               <h3 className="font-serif text-2xl font-bold">A to Z</h3>
-              <p className="text-xs uppercase tracking-widest opacity-70">Home Decor & Solution</p>
+              <p className="text-[0.6rem] uppercase tracking-widest opacity-70">Home Décor & Home Solution</p>
             </div>
             <p className="text-white/70 text-sm leading-relaxed max-w-xs">
-              Creating beautiful, functional spaces that tell your story. Premium interior design services for residential and commercial projects.
+              Modern Interiors Designed for Better Living. Transforming spaces into timeless experiences.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="text-white/60 hover:text-white transition-colors"><Instagram className="h-5 w-5" /></a>
-              <a href="#" className="text-white/60 hover:text-white transition-colors"><Facebook className="h-5 w-5" /></a>
-              <a href="#" className="text-white/60 hover:text-white transition-colors"><Twitter className="h-5 w-5" /></a>
+              <a href={businessInfo.social.instagram} className="text-white/60 hover:text-white transition-colors"><Instagram className="h-5 w-5" /></a>
+              <a href={businessInfo.social.facebook} className="text-white/60 hover:text-white transition-colors"><Facebook className="h-5 w-5" /></a>
             </div>
           </div>
 
@@ -26,10 +25,10 @@ export function Footer() {
           <div className="space-y-6">
             <h4 className="font-serif text-lg">Quick Links</h4>
             <ul className="space-y-3 text-sm text-white/70">
-              <li><a href="#" className="hover:text-white transition-colors">Home</a></li>
+              <li><a href="/" className="hover:text-white transition-colors">Home</a></li>
+              <li><a href="#about" className="hover:text-white transition-colors">About</a></li>
               <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>
-              <li><a href="#projects" className="hover:text-white transition-colors">Portfolio</a></li>
-              <li><a href="#about" className="hover:text-white transition-colors">About Us</a></li>
+              <li><a href="#portfolio" className="hover:text-white transition-colors">Portfolio</a></li>
               <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>
@@ -38,11 +37,11 @@ export function Footer() {
           <div className="space-y-6">
             <h4 className="font-serif text-lg">Services</h4>
             <ul className="space-y-3 text-sm text-white/70">
-              <li>Interior Design</li>
-              <li>Modular Kitchens</li>
+              <li>Residential Interior</li>
+              <li>Commercial Interiors</li>
               <li>3D Visualization</li>
-              <li>Renovation</li>
-              <li>Custom Furniture</li>
+              <li>Renovation Services</li>
+              <li>Décor & Enhancements</li>
             </ul>
           </div>
 

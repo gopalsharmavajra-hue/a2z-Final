@@ -1,0 +1,158 @@
+UI/UX Requirements
+
+Smooth fade-in & parallax animations
+
+Hover effects for buttons, cards, images
+
+Sticky transparent header (solid on scroll)
+
+Rounded corners, soft shadows, glass-morphism optional
+
+Modern fonts like Poppins / Montserrat / Inter
+
+High-resolution interior design imagery
+
+Fully responsive on all devices
+
+Website Structure
+HEADER
+
+Logo: "A to Z Home Décor & Home Solution" (modern typography)
+
+Menu: Home | About | Services | Portfolio | Process | Testimonials | Gallery | Contact
+
+CTA Button: Get Free Consultation
+
+⭐ HOMEPAGE CONTENT
+1. Hero Section
+
+Full-screen banner with luxurious interior background
+
+Headline: Modern Interiors Designed for Better Living
+
+Subheadline: Residential • Commercial • 3D Visualization • Renovation
+
+Buttons:
+
+Explore Services
+
+Get a Quote
+
+Use smooth fade + zoom animation
+
+2. Company Overview
+
+Short elegant paragraph explaining the brand.
+Icons for: Experience, Quality, End-to-End, Custom Designs
+
+3. Core Services (Modern Hover Cards)
+
+Create stylish cards with hover lift & glow effect:
+
+Residential Interior Designing
+
+Living Room | Bedroom | Dining | Study | Kids Room | Modular Kitchen
+
+Commercial Interiors
+
+Office Interiors | Workstations | Meeting Rooms | Open Workspaces | Storage Systems
+
+3D Visualization
+
+3D renders, walkthroughs, graphics motion
+
+Renovation Services
+
+Civil changes, electrical, plumbing, ceilings, flooring, walls
+
+Décor & Enhancements
+
+Texture paint, mirrors, wallpapers, lighting
+
+Use icons + minimal illustrations.
+
+⭐ 4. Portfolio / Projects Section (MUST ADD)
+
+Create a modern portfolio grid with hover effects:
+
+6–12 project items
+
+Each item shows:
+
+Project thumbnail
+
+On hover: dark overlay + project title + “View Project” icon
+
+Option for modal popup or dedicated project page
+
+Categories filter: Residential | Commercial | Renovation | 3D Visualization
+
+⭐ 5. Testimonial Slider (MUST ADD)
+
+Create a modern sliding testimonial carousel with:
+
+Profile image (circular)
+
+Client name + project type
+
+4–5 testimonials
+
+Smooth auto-slide + manual navigation arrows
+
+Minimal aesthetic background
+
+Sample testimonial text can be generated automatically.
+
+⭐ 6. Project Workflow / How We Work
+
+Use a horizontal step timeline:
+
+Consultation
+
+Site Visit
+
+Concept & Design
+
+3D Visualization
+
+Material Finalization
+
+Execution
+
+Quality Check
+
+Handover
+
+Add icons + light animation.
+
+⭐ 7. Gallery Section
+
+Masonry-style grid
+
+Lightbox popup
+
+12–20 interior photos
+
+⭐ 8. Contact Section
+
+Contact form (Name, Phone, Email, Message)
+
+WhatsApp CTA button
+
+Office location map embed
+
+Contact details box with icons
+
+FOOTER
+
+Logo
+
+Quick Links
+
+Services
+
+Social Media Icons
+
+Address + Phone
+
+Copyright

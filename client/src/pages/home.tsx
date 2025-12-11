@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useState } from "react";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -8,12 +8,16 @@ import {
   ArrowUpRight,
   Calendar,
   Clock,
-  HelpCircle,
-  ChevronDown,
+  MapPin,
   Phone,
+  Mail,
+  MessageCircle,
+  X,
+  PenTool,
+  Box
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -23,22 +27,18 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import {
   businessInfo,
+  companyOverview,
   services,
-  categories,
+  portfolioCategories,
   featuredProjects,
   testimonials,
-  whyChooseUs,
-  decorativeServices,
+  workflowSteps,
+  galleryImages,
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -54,16 +54,32 @@ import bedroomCat from "@assets/generated_images/bedroom_category.png";
 import officeCat from "@assets/generated_images/office_category.png";
 import wallArt from "@assets/generated_images/wall_art_deco.png";
 
+// Map image keys to imports
+const imageMap: Record<string, string> = {
+  hero: heroImage,
+  living: livingCat,
+  dining: diningImage,
+  kitchen: kitchenImage,
+  bedroom: bedroomCat,
+  office: officeCat,
+  render: renderImage,
+  wallArt: wallArt,
+};
+
 export default function Home() {
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-  const y2 = useTransform(scrollY, [0, 500], [0, -100]);
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredProjects = activeCategory === "All" 
+    ? featuredProjects 
+    : featuredProjects.filter(p => p.category === activeCategory);
 
   return (
     <div className="min-h-screen bg-background font-sans">
       <Navbar />
 
-      {/* HERO SECTION */}
+      {/* 1. HERO SECTION */}
       <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
         {/* Parallax Background */}
         <div className="absolute inset-0 z-0">
@@ -71,56 +87,46 @@ export default function Home() {
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${heroImage})` }}
           />
-          <div className="absolute inset-0 bg-black/40" /> {/* Overlay */}
+          <div className="absolute inset-0 bg-black/40" />
         </div>
 
         <div className="container relative z-10 px-4 md:px-6 text-center text-white space-y-8">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
           >
-            <span className="inline-block py-1 px-3 border border-white/30 rounded-full text-xs uppercase tracking-[0.2em] mb-4 backdrop-blur-sm">
-              Premium Interior Solutions
-            </span>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1]">
-              Beautiful Finds <br />
-              <span className="italic font-light">For Any Room</span>
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-6">
+              Modern Interiors <br />
+              <span className="italic font-light">Designed for Better Living</span>
             </h1>
+            <p className="text-lg md:text-xl font-light tracking-wide uppercase opacity-90 mb-8">
+              Residential • Commercial • 3D Visualization • Renovation
+            </p>
           </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-light"
-          >
-            Transforming spaces into timeless experiences. We specialize in
-            residential and commercial interiors that reflect your unique style.
-          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4"
           >
             <Button
               size="lg"
-              className="rounded-none h-14 px-8 text-base bg-white text-black hover:bg-white/90"
+              className="rounded-full h-14 px-8 text-base bg-white text-black hover:bg-white/90 transition-all hover:scale-105"
             >
-              Book a Consultation
+              Explore Services
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="rounded-none h-14 px-8 text-base border-white text-white hover:bg-white/10 hover:text-white hover:border-white"
+              className="rounded-full h-14 px-8 text-base border-white text-white hover:bg-white/10 hover:text-white hover:border-white transition-all hover:scale-105"
             >
-              View Our Work
+              Get a Quote
             </Button>
           </motion.div>
         </div>
-
+        
         {/* Scroll Indicator */}
         <motion.div
           animate={{ y: [0, 10, 0] }}
@@ -132,559 +138,384 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* FEATURED SERVICES */}
-      <section
-        id="services"
-        className="py-24 md:py-32 bg-background relative z-10"
-      >
+      {/* 2. COMPANY OVERVIEW */}
+      <section id="about" className="py-24 bg-background relative overflow-hidden">
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div className="max-w-xl">
-              <span className="text-primary text-xs font-bold uppercase tracking-widest mb-2 block">
-                Our Expertise
-              </span>
-              <h2 className="text-4xl md:text-5xl font-serif text-foreground">
-                Design Services Tailored to You
-              </h2>
-            </div>
-            <p className="text-muted-foreground max-w-sm text-sm leading-relaxed">
-              From concept to completion, we offer a comprehensive range of
-              services to bring your vision to life.
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <span className="text-primary text-xs font-bold uppercase tracking-widest mb-4 block">
+              Who We Are
+            </span>
+            <h2 className="text-3xl md:text-5xl font-serif mb-6 leading-tight">
+              A to Z Home Décor & Home Solution
+            </h2>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              {companyOverview.description}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { ...services[0], img: interiorImage },
-              { ...services[1], img: kitchenImage },
-              { ...services[2], img: renderImage },
-            ].map((service, i) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {companyOverview.features.map((feature, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="flex flex-col items-center text-center p-6 rounded-2xl bg-secondary/5 border border-border/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary">
+                  <feature.icon className="h-7 w-7" />
+                </div>
+                <h3 className="font-serif text-lg font-medium mb-2">{feature.title}</h3>
+                <p className="text-sm text-muted-foreground">{feature.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CORE SERVICES */}
+      <section id="services" className="py-24 bg-secondary/5">
+        <div className="container px-4 md:px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-serif mb-4">Core Services</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive design and renovation solutions tailored to your needs.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((service, i) => (
               <motion.div
                 key={service.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="group cursor-pointer"
+                className="group relative bg-background rounded-xl overflow-hidden border border-border/50 hover:shadow-xl transition-all duration-500 hover:-translate-y-2"
               >
-                <div className="relative overflow-hidden aspect-[4/5] mb-6">
-                  <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors z-10" />
+                <div className="h-48 overflow-hidden relative">
+                  <div className="absolute inset-0 bg-primary/10 group-hover:bg-primary/0 transition-colors z-10" />
                   <img
-                    src={service.img}
+                    src={i === 0 ? livingCat : i === 1 ? officeCat : i === 2 ? renderImage : i === 3 ? kitchenImage : wallArt}
                     alt={service.title}
-                    className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute bottom-0 left-0 p-6 z-20">
-                    <Button
-                      variant="secondary"
-                      size="icon"
-                      className="rounded-full opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0"
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
+                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full z-20 shadow-sm">
+                    <service.icon className="h-5 w-5 text-primary" />
                   </div>
                 </div>
-                <h3 className="text-2xl font-serif mb-2 group-hover:text-primary transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                  {service.description}
-                </p>
-                <ul className="space-y-1">
-                  {service.features.slice(0, 2).map((f) => (
-                    <li
-                      key={f}
-                      className="text-xs text-foreground/70 flex items-center gap-2"
-                    >
-                      <span className="w-1 h-1 bg-primary rounded-full" /> {f}
-                    </li>
-                  ))}
-                </ul>
+                
+                <div className="p-6">
+                  <h3 className="text-xl font-serif font-medium mb-2 group-hover:text-primary transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    {service.description}
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {service.features.slice(0, 3).map((f) => (
+                      <span key={f} className="text-[10px] uppercase tracking-wider bg-secondary/10 px-2 py-1 rounded-sm text-foreground/70">
+                        {f}
+                      </span>
+                    ))}
+                    {service.features.length > 3 && (
+                      <span className="text-[10px] uppercase tracking-wider bg-secondary/10 px-2 py-1 rounded-sm text-foreground/70">
+                        +{service.features.length - 3}
+                      </span>
+                    )}
+                  </div>
+
+                  <Button variant="link" className="p-0 h-auto text-primary text-sm font-medium group-hover:underline decoration-primary/50 underline-offset-4">
+                    Learn More <ArrowRight className="ml-1 h-3 w-3" />
+                  </Button>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CATEGORIES CAROUSEL */}
-      <section className="py-20 bg-card border-y border-border/40">
+      {/* 4. PORTFOLIO / PROJECTS */}
+      <section id="portfolio" className="py-24">
         <div className="container px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif mb-4">Explore by Category</h2>
-            <p className="text-muted-foreground text-sm">
-              Explore our specialized design solutions for every room.
-            </p>
+          <div className="flex flex-col items-center mb-12 text-center">
+            <h2 className="text-4xl font-serif mb-8">Our Projects</h2>
+            
+            {/* Category Filter */}
+            <div className="flex flex-wrap justify-center gap-2 mb-8">
+              {portfolioCategories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={cn(
+                    "px-4 py-2 rounded-full text-sm transition-all duration-300",
+                    activeCategory === cat
+                      ? "bg-primary text-white shadow-md"
+                      : "bg-secondary/10 text-foreground/70 hover:bg-secondary/20"
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <Carousel className="w-full max-w-5xl mx-auto">
-            <CarouselContent className="-ml-4">
-              {[
-                { ...categories[0], img: livingCat },
-                { ...categories[1], img: kitchenCat },
-                { ...categories[2], img: bedroomCat },
-                { ...categories[3], img: officeCat },
-                { title: "Dining", img: diningImage },
-              ].map((cat, index) => (
-                <CarouselItem
-                  key={index}
-                  className="pl-4 basis-1/2 md:basis-1/4 lg:basis-1/5"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project) => (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.3 }}
+                  className="group relative cursor-pointer"
                 >
-                  <div className="flex flex-col items-center gap-4 group cursor-pointer">
-                    <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary transition-all p-1">
-                      <div className="w-full h-full rounded-full overflow-hidden relative">
-                        <img
-                          src={cat.img}
-                          alt={cat.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
+                  <div className="aspect-[4/5] md:aspect-square overflow-hidden rounded-lg relative">
+                    <img
+                      src={imageMap[project.imageKey] || heroImage}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                      <span className="text-primary text-xs font-bold uppercase tracking-widest mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                        {project.category}
+                      </span>
+                      <h3 className="text-white text-xl font-serif mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">
+                        {project.title}
+                      </h3>
+                      <div className="flex items-center gap-2 text-white/80 text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-150">
+                        View Project <ArrowRight className="h-4 w-4" />
                       </div>
                     </div>
-                    <span className="font-medium font-serif text-lg group-hover:text-primary transition-colors">
-                      {cat.title}
-                    </span>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+          
+          <div className="text-center mt-12">
+             <Button variant="outline" size="lg" className="rounded-full px-8">
+               View All Projects
+             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. TESTIMONIAL SLIDER */}
+      <section id="testimonials" className="py-24 bg-primary/5">
+        <div className="container px-4 md:px-6">
+          <h2 className="text-center font-serif text-4xl mb-16">Client Testimonials</h2>
+
+          <Carousel className="w-full max-w-4xl mx-auto">
+            <CarouselContent>
+              {testimonials.map((t, i) => (
+                <CarouselItem key={i}>
+                  <div className="p-6">
+                    <Card className="border-none shadow-none bg-transparent">
+                      <CardContent className="flex flex-col items-center text-center p-6">
+                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 text-2xl font-serif text-primary">
+                          {t.name.charAt(0)}
+                        </div>
+                        <div className="flex gap-1 mb-4 text-primary">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className={cn("h-4 w-4 fill-current", i < Math.floor(t.rating) ? "text-primary" : "text-muted")} />
+                          ))}
+                        </div>
+                        <p className="text-xl md:text-2xl font-serif italic text-foreground/80 mb-6 leading-relaxed">
+                          "{t.text}"
+                        </p>
+                        <div>
+                          <h4 className="font-bold">{t.name}</h4>
+                          <p className="text-sm text-muted-foreground">{t.role} • {t.projectType}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex" />
-            <CarouselNext className="hidden md:flex" />
+            <CarouselPrevious className="hidden md:flex bg-background border-none hover:bg-primary hover:text-white" />
+            <CarouselNext className="hidden md:flex bg-background border-none hover:bg-primary hover:text-white" />
           </Carousel>
         </div>
       </section>
 
-      {/* PROJECTS GRID */}
-      <section id="projects" className="py-24 md:py-32">
+      {/* 6. PROJECT WORKFLOW */}
+      <section id="process" className="py-24">
         <div className="container px-4 md:px-6">
-          <div className="flex justify-between items-center mb-12">
-            <h2 className="text-4xl font-serif">Featured Projects</h2>
-            <Button
-              variant="link"
-              className="text-primary hover:text-primary/80"
-            >
-              View All Projects <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-serif mb-4">How We Work</h2>
+            <p className="text-muted-foreground">From concept to reality in simple steps.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            {featuredProjects.map((project, i) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className={cn(
-                  "group relative",
-                  i === 1 ? "md:mt-16" : "", // Offset layout for interest
-                )}
-              >
-                <div className="relative overflow-hidden aspect-[4/3] mb-6">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors z-10" />
-                  <img
-                    src={
-                      i === 0 ? diningImage : i === 1 ? heroImage : officeCat
-                    }
-                    alt={project.title}
-                    className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105"
+          <div className="relative">
+            {/* Connecting Line (Desktop) */}
+            <div className="hidden lg:block absolute top-12 left-0 w-full h-0.5 bg-border/50 -z-10" />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
+              {workflowSteps.map((step, i) => (
+                <div key={i} className="flex flex-col items-center text-center group">
+                  <div className="w-24 h-24 rounded-full bg-background border-4 border-secondary/20 flex items-center justify-center mb-6 group-hover:border-primary transition-colors duration-300 relative">
+                     <span className="text-3xl font-serif text-muted-foreground/30 font-bold absolute">0{i + 1}</span>
+                     {i === 0 && <Calendar className="h-8 w-8 text-primary relative z-10" />}
+                     {i === 1 && <MapPin className="h-8 w-8 text-primary relative z-10" />}
+                     {i === 2 && <PenTool className="h-8 w-8 text-primary relative z-10" />}
+                     {i === 3 && <Box className="h-8 w-8 text-primary relative z-10" />}
+                     {i >= 4 && <Check className="h-8 w-8 text-primary relative z-10" />}
+                  </div>
+                  <h3 className="font-serif text-lg font-bold mb-2">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground max-w-[200px]">{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. GALLERY SECTION (Masonry-ish) */}
+      <section id="gallery" className="py-24 bg-background">
+        <div className="container px-4 md:px-6">
+          <h2 className="text-4xl font-serif text-center mb-12">Gallery</h2>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+            {galleryImages.map((img, i) => (
+              <Dialog key={i}>
+                <DialogTrigger asChild>
+                  <div className={cn(
+                    "relative overflow-hidden rounded-lg cursor-zoom-in group",
+                    i === 0 || i === 4 ? "col-span-2 row-span-2" : "col-span-1 row-span-1"
+                  )}>
+                    <img 
+                      src={imageMap[img.src] || heroImage} 
+                      alt={img.alt}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
+                  </div>
+                </DialogTrigger>
+                <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none shadow-none">
+                  <img 
+                    src={imageMap[img.src] || heroImage} 
+                    alt={img.alt}
+                    className="w-full h-full object-contain max-h-[90vh] rounded-md" 
                   />
-                  <div className="absolute top-4 right-4 z-20 bg-white/90 backdrop-blur px-3 py-1 text-xs font-bold uppercase tracking-wider">
-                    {project.category}
-                  </div>
-                </div>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="text-2xl font-serif mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm max-w-xs">
-                      {project.summary}
-                    </p>
-                  </div>
-                  <Button
-                    variant="outline"
-                    className="rounded-full h-10 w-10 p-0 border-primary text-primary hover:bg-primary hover:text-white transition-colors"
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Button>
-                </div>
-              </motion.div>
+                </DialogContent>
+              </Dialog>
             ))}
           </div>
         </div>
       </section>
 
-      {/* PARALLAX SHOWCASE */}
-      <section
-        className="relative py-32 md:py-48 bg-fixed bg-center bg-cover bg-no-repeat"
-        style={{ backgroundImage: `url(${diningImage})` }}
-      >
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="container relative z-10 px-4 md:px-6 text-center text-white">
-          <h2 className="font-serif text-4xl md:text-6xl mb-6">
-            Good design is the only investment <br /> with a guaranteed return.
-          </h2>
-          <Button
-            size="lg"
-            className="bg-white text-black hover:bg-white/90 rounded-none px-8"
-          >
-            Start Your Project
-          </Button>
-        </div>
-      </section>
-
-      {/* DECORATIVE SERVICES */}
-      <section className="py-24 bg-card">
+      {/* 8. CONTACT SECTION */}
+      <section id="contact" className="py-24 bg-secondary/5">
         <div className="container px-4 md:px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-serif mb-4">
-              Finishing Touches
-            </h2>
-            <p className="text-muted-foreground">
-              Elevate your space with our premium decorative services. From
-              custom glass work to curated wall art.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-            {decorativeServices.map((service, i) => (
-              <div key={i} className="group text-center">
-                <div className="overflow-hidden aspect-square mb-4 rounded-full border-4 border-transparent group-hover:border-primary/10 transition-all p-1">
-                  <div className="w-full h-full rounded-full overflow-hidden relative">
-                    <img
-                      src={
-                        service.title === "Glass Work"
-                          ? wallArt
-                          : service.title === "Mirror Work"
-                            ? bedroomCat
-                            : service.title === "Wall Art"
-                              ? wallArt
-                              : livingCat
-                      }
-                      alt={service.title}
-                      className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
-                    />
-                  </div>
-                </div>
-                <h3 className="font-serif text-lg mb-1">{service.title}</h3>
-                <p className="text-xs text-muted-foreground">
-                  {service.description}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            {/* Contact Form */}
+            <div className="space-y-8">
+              <div>
+                <span className="text-primary text-xs font-bold uppercase tracking-widest mb-2 block">
+                  Get in Touch
+                </span>
+                <h2 className="text-4xl font-serif mb-4">Let's Discuss Your Project</h2>
+                <p className="text-muted-foreground">
+                  Fill out the form below or call us to schedule your free consultation.
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* RENOVATION PROCESS & FAQ */}
-      <section className="py-24 bg-background">
-        <div className="container px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            <div>
-              <span className="text-primary text-xs font-bold uppercase tracking-widest mb-2 block">
-                Our Process
-              </span>
-              <h2 className="text-4xl font-serif mb-6">
-                Seamless Renovation Experience
-              </h2>
-              <p className="text-muted-foreground mb-8">
-                We handle everything from the initial design concept to the
-                final installation, ensuring a stress-free renovation journey.
-              </p>
-
-              <div className="space-y-8">
-                {[
-                  {
-                    title: "Consultation",
-                    desc: "We meet to understand your needs, style, and budget.",
-                    icon: Calendar,
-                  },
-                  {
-                    title: "Design & 3D",
-                    desc: "Our team creates detailed layouts and photorealistic 3D renders.",
-                    icon: ArrowUpRight,
-                  },
-                  {
-                    title: "Execution",
-                    desc: "Skilled craftsmen bring the design to life with precision.",
-                    icon: Clock,
-                  },
-                  {
-                    title: "Handover",
-                    desc: "We deliver your dream space, clean and ready to enjoy.",
-                    icon: Check,
-                  },
-                ].map((step, i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="h-10 w-10 rounded-full bg-secondary/20 flex items-center justify-center shrink-0 text-primary font-bold">
-                      {i + 1}
-                    </div>
-                    <div>
-                      <h4 className="font-serif text-lg mb-1">{step.title}</h4>
-                      <p className="text-sm text-muted-foreground">
-                        {step.desc}
-                      </p>
-                    </div>
+              <form className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                     <label className="text-sm font-medium">Name</label>
+                     <Input placeholder="John Doe" />
                   </div>
-                ))}
+                  <div className="space-y-2">
+                     <label className="text-sm font-medium">Phone</label>
+                     <Input placeholder="+91 98765 43210" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Email</label>
+                  <Input type="email" placeholder="john@example.com" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Message</label>
+                  <Textarea placeholder="Tell us about your project requirements..." className="min-h-[120px]" />
+                </div>
+                <Button size="lg" className="w-full bg-primary text-white hover:bg-primary/90">
+                  Send Message
+                </Button>
+              </form>
+
+              <div className="flex items-center gap-4 pt-4">
+                <Button variant="outline" className="flex-1 gap-2 border-green-600 text-green-600 hover:bg-green-50" asChild>
+                  <a href={businessInfo.social.whatsapp} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" /> WhatsApp Us
+                  </a>
+                </Button>
+                <Button variant="outline" className="flex-1 gap-2" asChild>
+                   <a href={`tel:${businessInfo.phone}`}>
+                    <Phone className="h-4 w-4" /> Call Now
+                   </a>
+                </Button>
               </div>
             </div>
 
-            <div className="bg-card p-8 shadow-sm border border-border/50">
-              <h3 className="font-serif text-2xl mb-6">
-                Frequently Asked Questions
-              </h3>
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="item-1">
-                  <AccordionTrigger>
-                    What is the typical timeline?
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    Timelines vary by project size, but a standard room
-                    renovation typically takes 3-4 weeks from design approval.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-2">
-                  <AccordionTrigger>Do you provide warranty?</AccordionTrigger>
-                  <AccordionContent>
-                    Yes, we provide a 5-year warranty on modular kitchens and a
-                    1-year service warranty on all other interior works.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-3">
-                  <AccordionTrigger>Is consultation free?</AccordionTrigger>
-                  <AccordionContent>
-                    Yes, the initial consultation and site visit within our
-                    service area are completely complimentary.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* LATEST INSIGHTS (BLOG) */}
-      <section className="py-24 bg-muted/30">
-        <div className="container px-4 md:px-6">
-          <h2 className="text-4xl font-serif text-center mb-12">
-            Latest Insights
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Top Interior Trends for 2025",
-                category: "Trends",
-                date: "Oct 12, 2024",
-                img: livingCat,
-              },
-              {
-                title: "Maximizing Small Spaces",
-                category: "Tips",
-                date: "Sep 28, 2024",
-                img: bedroomCat,
-              },
-              {
-                title: "Choosing the Right Colors",
-                category: "Guide",
-                date: "Sep 15, 2024",
-                img: wallArt,
-              },
-            ].map((post, i) => (
-              <div
-                key={i}
-                className="group cursor-pointer bg-background border border-border/50 overflow-hidden"
-              >
-                <div className="aspect-video overflow-hidden">
-                  <img
-                    src={post.img}
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex justify-between items-center text-xs text-muted-foreground mb-3">
-                    <span className="text-primary font-medium uppercase tracking-wider">
-                      {post.category}
-                    </span>
-                    <span>{post.date}</span>
-                  </div>
-                  <h3 className="font-serif text-xl mb-3 group-hover:text-primary transition-colors">
-                    {post.title}
-                  </h3>
-                  <Button
-                    variant="link"
-                    className="p-0 h-auto text-foreground/70 group-hover:text-primary"
-                  >
-                    Read Article <ArrowRight className="ml-2 h-3 w-3" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHY CHOOSE US */}
-      <section className="py-24 bg-primary text-primary-foreground">
-        <div className="container px-4 md:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {whyChooseUs.map((item, i) => (
-              <div
-                key={i}
-                className="flex flex-col items-center text-center space-y-4 p-6 border border-white/10 hover:bg-white/5 transition-colors"
-              >
-                <div className="h-12 w-12 rounded-full bg-white/10 flex items-center justify-center mb-2">
-                  <Check className="h-6 w-6" />
-                </div>
-                <h3 className="font-serif text-xl">{item.title}</h3>
-                <p className="text-sm opacity-80">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section className="py-24 md:py-32">
-        <div className="container px-4 md:px-6">
-          <h2 className="text-center font-serif text-4xl mb-16">
-            What Our Customers Say
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, i) => (
-              <Card key={i} className="border-none shadow-lg bg-card/50">
-                <CardContent className="pt-8 px-8 pb-8">
-                  <div className="flex gap-1 mb-6">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        className="h-4 w-4 fill-primary text-primary"
-                      />
-                    ))}
-                  </div>
-                  <p className="text-muted-foreground mb-6 text-sm leading-relaxed italic">
-                    "{t.text}"
-                  </p>
-                  <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center font-serif font-bold text-muted-foreground">
-                      {t.name[0]}
+            {/* Info & Map */}
+            <div className="space-y-8">
+              <Card className="bg-primary text-primary-foreground border-none">
+                <CardContent className="p-8 space-y-6">
+                  <h3 className="font-serif text-2xl">Contact Information</h3>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-4">
+                      <MapPin className="h-6 w-6 shrink-0 opacity-80" />
+                      <div>
+                        <p className="font-medium">Address</p>
+                        <p className="text-sm opacity-80 leading-relaxed">{businessInfo.address}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-sm">{t.name}</h4>
-                      <p className="text-xs text-muted-foreground">{t.role}</p>
+                    <div className="flex items-center gap-4">
+                      <Phone className="h-6 w-6 shrink-0 opacity-80" />
+                      <div>
+                        <p className="font-medium">Phone</p>
+                        <p className="text-sm opacity-80">{businessInfo.phone}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <Mail className="h-6 w-6 shrink-0 opacity-80" />
+                      <div>
+                        <p className="font-medium">Email</p>
+                        <p className="text-sm opacity-80">{businessInfo.email}</p>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* CONTACT SECTION */}
-      <section id="contact" className="py-24 bg-card border-t border-border">
-        <div className="container px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div className="space-y-8">
-              <div>
-                <span className="text-primary text-xs font-bold uppercase tracking-widest mb-2 block">
-                  Get In Touch
-                </span>
-                <h2 className="text-4xl font-serif mb-4">
-                  Let's Discuss Your Project
-                </h2>
-                <p className="text-muted-foreground">
-                  Ready to transform your space? Fill out the form below or
-                  contact us directly. We'd love to hear from you.
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-full">
-                    <Phone className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-medium mb-1">Phone</h4>
-                    <p className="text-muted-foreground text-sm">
-                      {businessInfo.phone}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-full">
-                    <Play className="h-5 w-5 text-primary fill-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-medium mb-1">Visit Us</h4>
-                    <p className="text-muted-foreground text-sm max-w-xs">
-                      {businessInfo.address}
-                    </p>
-                  </div>
-                </div>
+              {/* Map Embed */}
+              <div className="h-[300px] w-full rounded-xl overflow-hidden shadow-sm border border-border/50 bg-muted">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.562095863261!2d77.4272895761884!3d28.61291108498451!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cee3d4e3485ed%3A0xe02a63d91963071!2sGaur%20City%20Plaza!5e0!3m2!1sen!2sin!4v1709123456789!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="grayscale hover:grayscale-0 transition-all duration-500"
+                />
               </div>
             </div>
 
-            <Card className="border-none shadow-xl">
-              <CardContent className="p-8">
-                <form className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium">Name</label>
-                      <Input
-                        placeholder="Your Name"
-                        className="bg-background"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium">Phone</label>
-                      <Input
-                        placeholder="Your Phone"
-                        className="bg-background"
-                      />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium">Email</label>
-                    <Input
-                      type="email"
-                      placeholder="your@email.com"
-                      className="bg-background"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium">Message</label>
-                    <Textarea
-                      placeholder="Tell us about your project..."
-                      className="min-h-[120px] bg-background"
-                    />
-                  </div>
-                  <Button
-                    type="submit"
-                    className="w-full bg-primary hover:bg-primary/90 text-white h-12"
-                  >
-                    Send Message
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </section>
-
-      {/* MAP EMBED */}
-      <div className="h-[400px] w-full bg-muted grayscale invert contrast-75 opacity-80">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.5620945952445!2d77.4299!3d28.6129!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cee3d4e3485ed%3A0xe02a6b0c67598829!2sGaur%20City%20Plaza!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      </div>
 
       <Footer />
     </div>
