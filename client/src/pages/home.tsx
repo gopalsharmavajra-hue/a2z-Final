@@ -14,7 +14,9 @@ import {
   MessageCircle,
   X,
   PenTool,
-  Box
+  Box,
+  Hammer,
+  Key
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -281,16 +283,16 @@ export default function Home() {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                      <span className="text-primary text-xs font-bold uppercase tracking-widest mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                    {/* Always visible overlay (gradient) */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+                      <span className="text-primary text-xs font-bold uppercase tracking-widest mb-1">
                         {project.category}
                       </span>
-                      <h3 className="text-white text-xl font-serif mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">
+                      <h3 className="text-white text-xl font-serif mb-2">
                         {project.title}
                       </h3>
-                      <div className="flex items-center gap-2 text-white/80 text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-150">
-                        View Project <ArrowRight className="h-4 w-4" />
+                      <div className="flex items-center gap-2 text-white/80 text-sm group-hover:text-white transition-colors">
+                        View Project <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
                   </div>
@@ -356,18 +358,45 @@ export default function Home() {
 
           <div className="relative">
             {/* Connecting Line (Desktop) */}
-            <div className="hidden lg:block absolute top-12 left-0 w-full h-0.5 bg-border/50 -z-10" />
+            <div className="hidden lg:block absolute top-12 left-[12.5%] right-[12.5%] h-0.5 bg-border/50 -z-10" />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
-              {workflowSteps.map((step, i) => (
-                <div key={i} className="flex flex-col items-center text-center group">
-                  <div className="w-24 h-24 rounded-full bg-background border-4 border-secondary/20 flex items-center justify-center mb-6 group-hover:border-primary transition-colors duration-300 relative">
-                     <span className="text-3xl font-serif text-muted-foreground/30 font-bold absolute">0{i + 1}</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+              {workflowSteps.slice(0, 4).map((step, i) => (
+                <div key={i} className="flex flex-col items-center text-center group relative">
+                  {/* Mobile Connecting Line (Vertical) */}
+                  {i < 3 && (
+                     <div className="md:hidden absolute top-24 bottom-[-3rem] w-0.5 bg-border/50 left-1/2 -translate-x-1/2 -z-10" />
+                  )}
+                  
+                  <div className="w-24 h-24 rounded-full bg-background border-4 border-secondary/20 flex items-center justify-center mb-6 group-hover:border-primary transition-colors duration-300 relative shadow-sm">
+                     <span className="text-3xl font-serif text-muted-foreground/10 font-bold absolute">0{i + 1}</span>
                      {i === 0 && <Calendar className="h-8 w-8 text-primary relative z-10" />}
                      {i === 1 && <MapPin className="h-8 w-8 text-primary relative z-10" />}
                      {i === 2 && <PenTool className="h-8 w-8 text-primary relative z-10" />}
                      {i === 3 && <Box className="h-8 w-8 text-primary relative z-10" />}
-                     {i >= 4 && <Check className="h-8 w-8 text-primary relative z-10" />}
+                  </div>
+                  <h3 className="font-serif text-lg font-bold mb-2">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground max-w-[200px]">{step.description}</p>
+                </div>
+              ))}
+            </div>
+            
+            {/* Second Row for remaining steps if any, or just keep it simple with 4 main steps for visual clarity as requested "process like" often implies a linear flow */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mt-12 lg:mt-16">
+               <div className="hidden lg:block absolute top-[calc(100%-11rem)] left-[12.5%] right-[12.5%] h-0.5 bg-border/50 -z-10" />
+               {workflowSteps.slice(4, 8).map((step, i) => (
+                <div key={i + 4} className="flex flex-col items-center text-center group relative">
+                   {/* Mobile Connecting Line (Vertical) */}
+                  {i < 3 && (
+                     <div className="md:hidden absolute top-24 bottom-[-3rem] w-0.5 bg-border/50 left-1/2 -translate-x-1/2 -z-10" />
+                  )}
+                  
+                  <div className="w-24 h-24 rounded-full bg-background border-4 border-secondary/20 flex items-center justify-center mb-6 group-hover:border-primary transition-colors duration-300 relative shadow-sm">
+                     <span className="text-3xl font-serif text-muted-foreground/10 font-bold absolute">0{i + 5}</span>
+                     {i === 0 && <span className="text-primary font-serif text-2xl relative z-10">Mt</span>} {/* Material */}
+                     {i === 1 && <Hammer className="h-8 w-8 text-primary relative z-10" />} {/* Execution */}
+                     {i === 2 && <Check className="h-8 w-8 text-primary relative z-10" />} {/* Quality */}
+                     {i === 3 && <Key className="h-8 w-8 text-primary relative z-10" />} {/* Handover */}
                   </div>
                   <h3 className="font-serif text-lg font-bold mb-2">{step.title}</h3>
                   <p className="text-sm text-muted-foreground max-w-[200px]">{step.description}</p>
