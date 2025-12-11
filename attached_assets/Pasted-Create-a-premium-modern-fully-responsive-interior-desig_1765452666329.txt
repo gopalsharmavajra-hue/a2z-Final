@@ -1,0 +1,70 @@
+Create a premium, modern, fully responsive interior-design website for A to Z Home Decor and Home Solution (service-first; no e-commerce). Use the screenshot I uploaded as the exact visual reference for layout, spacing, typography, hero scale, card layouts, parallax banners, and micro-interactions. Include all business details from the uploaded Business Profile PDF. 
+
+A to Z Home Decor and Home Solu…
+
+REQUIREMENTS:
+• Purpose: Service + portfolio + lead generation for commercial & residential interior design.
+• Remove any sales/cart elements. No product prices or checkout.
+• New services/sections to add: 3D Visualization, Renovation, Projects (Portfolio), Decorative (subitems: Glass Work, Mirror Work, Wall Art, Wallpaper).
+• Visual style: neutral premium palette (warm beige, browns, off-white, charcoal, terracotta), modern fonts, generous spacing. Use HD royalty-free images (Unsplash/Pexels) consistent with screenshot.
+• Animations: smooth transitions, parallax banner, hover zoom, fade-in and slide-up on scroll (use Intersection Observer; respect prefers-reduced-motion).
+• Responsive: breakpoints 360 / 768 / 1024 / 1440; use CSS Grid + Flexbox (Tailwind preferred).
+• SEO: include title/meta description, Open Graph, image alt text, and JSON-LD LocalBusiness schema using data from the uploaded PDF. 
+
+A to Z Home Decor and Home Solu…
+
+
+• Performance: lazy-load images, provide WebP/AVIF variants, use srcset.
+• Accessibility: semantic HTML, ARIA for interactive controls, keyboard nav.
+
+PAGE / SECTION LIST (match screenshot layout but service-first):
+
+Hero (full-width) — large interior image, heading like “Beautiful Finds For Any Room”, subtitle, CTA Book a Consultation.
+
+Featured Services (3 cards) — Interior Design, Modular Kitchen (design only), 3D Visualization.
+
+Categories Carousel (circular icons) — Living Room, Kitchen (Design), Bedroom, Office.
+
+Projects / Portfolio grid (replace product cards) — project title, type, summary, open case study.
+
+Parallax showcase banner (Dining room interiors) with CTA to Projects.
+
+Projects spotlight / best work (screenshot grid → case studies with before/after).
+
+Featured design (image+text): “Minimalist wooden tables blend simplicity” + bullets + CTA.
+
+3D Visualization section (renders gallery, lightbox, CTA).
+
+Renovation section (process, timeline, FAQ).
+
+Decorative section — subpages/cards for Glass Work, Mirror Work, Wall Art, Wallpaper (gallery + short copy).
+
+Trending Projects & Insights carousel.
+
+Testimonials (include Rahul’s 5/5 review verbatim from the PDF + 3 generated). 
+
+A to Z Home Decor and Home Solu…
+
+Why Choose Us (icons + copy): Transparent pricing, quick service, speedy response, professional team, custom designs, 4.8 rating. 
+
+A to Z Home Decor and Home Solu…
+
+Blog preview (3 article cards).
+
+Contact / CTA (form, phone, WhatsApp link, address, Google Maps embed).
+
+Footer (business name, address, phone, WhatsApp, quick links, newsletter signup).
+
+TECH STACK / OUTPUT:
+• Preferred: React + Vite (or Next.js for SSR/SEO). Tailwind CSS recommended.
+• Deliver: modular components (Hero, Nav, ServiceCard, ProjectCard, Carousel, Testimonial, BlogCard, ContactForm, Footer), a content/ JSON for projects/blogs, /public/assets with sample images, and README.md with setup and how to replace copy/images and SEO fields.
+• Contact form: include placeholder endpoint and instructions for Formspree/Netlify or custom API.
+• Provide LocalBusiness JSON-LD inserted in the site header using details from uploaded PDF. 
+
+A to Z Home Decor and Home Solu…
+
+ADDITIONAL: Use the copy and contact information from the uploaded Business Profile PDF for About, Services, Contact, Why Choose Us, and Rahul’s testimonial. 
+
+A to Z Home Decor and Home Solu…
+
+Output: working dev project with npm run dev and npm run build, ready to preview and publish.
