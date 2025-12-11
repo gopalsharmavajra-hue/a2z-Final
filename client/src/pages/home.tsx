@@ -69,12 +69,19 @@ const imageMap: Record<string, string> = {
 };
 
 export default function Home() {
+  const { scrollY } = useScroll();
+  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
+  const [activeCategory, setActiveCategory] = useState("All");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
     message: ""
   });
+
+  const filteredProjects = activeCategory === "All" 
+    ? featuredProjects 
+    : featuredProjects.filter(p => p.category === activeCategory);
 
   const handleWhatsAppRedirect = (e: React.FormEvent) => {
     e.preventDefault();
