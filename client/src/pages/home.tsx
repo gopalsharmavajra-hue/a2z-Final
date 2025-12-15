@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  AnimatePresence,
+} from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -16,7 +21,7 @@ import {
   PenTool,
   Box,
   Hammer,
-  Key
+  Key,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -76,17 +81,18 @@ export default function Home() {
     name: "",
     phone: "",
     email: "",
-    message: ""
+    message: "",
   });
 
-  const filteredProjects = activeCategory === "All" 
-    ? featuredProjects 
-    : featuredProjects.filter(p => p.category === activeCategory);
+  const filteredProjects =
+    activeCategory === "All"
+      ? featuredProjects
+      : featuredProjects.filter((p) => p.category === activeCategory);
 
   const handleWhatsAppRedirect = (e: React.FormEvent) => {
     e.preventDefault();
     const { name, phone, email, message } = formData;
-    
+
     // Validate required fields
     if (!name || !phone) {
       alert("Please fill in your Name and Phone number");
@@ -96,8 +102,8 @@ export default function Home() {
     const text = `*New Consultation Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Email:* ${email}\n*Message:* ${message}`;
     const encodedText = encodeURIComponent(text);
     const whatsappUrl = `https://wa.me/919724599462?text=${encodedText}`;
-    
-    window.open(whatsappUrl, '_blank');
+
+    window.open(whatsappUrl, "_blank");
   };
 
   return (
@@ -123,7 +129,9 @@ export default function Home() {
           >
             <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-6">
               Modern Interiors <br />
-              <span className="italic font-light">Designed for Better Living</span>
+              <span className="italic font-light">
+                Designed for Better Living
+              </span>
             </h1>
             <p className="text-lg md:text-xl font-light tracking-wide uppercase opacity-90 mb-8">
               Residential • Commercial • 3D Visualization • Renovation
@@ -139,7 +147,11 @@ export default function Home() {
             <Button
               size="lg"
               className="rounded-full h-14 px-8 text-base bg-white text-black hover:bg-white/90 transition-all hover:scale-105"
-              onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() =>
+                document
+                  .getElementById("services")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
             >
               Explore Services
             </Button>
@@ -147,13 +159,17 @@ export default function Home() {
               size="lg"
               variant="outline"
               className="rounded-full h-14 px-8 text-base border-white text-white hover:bg-white/10 hover:text-white hover:border-white transition-all hover:scale-105"
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() =>
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
             >
               Get a Quote
             </Button>
           </motion.div>
         </div>
-        
+
         {/* Scroll Indicator */}
         <motion.div
           animate={{ y: [0, 10, 0] }}
@@ -166,7 +182,10 @@ export default function Home() {
       </section>
 
       {/* 2. COMPANY OVERVIEW */}
-      <section id="about" className="py-24 bg-background relative overflow-hidden">
+      <section
+        id="about"
+        className="py-24 bg-background relative overflow-hidden"
+      >
         <div className="container px-4 md:px-6">
           <div className="max-w-4xl mx-auto text-center mb-16">
             <span className="text-primary text-xs font-bold uppercase tracking-widest mb-4 block">
@@ -193,8 +212,12 @@ export default function Home() {
                 <div className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary">
                   <feature.icon className="h-7 w-7" />
                 </div>
-                <h3 className="font-serif text-lg font-medium mb-2">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
+                <h3 className="font-serif text-lg font-medium mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  {feature.description}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -205,9 +228,12 @@ export default function Home() {
       <section id="services" className="py-24 bg-secondary/5">
         <div className="container px-4 md:px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-serif mb-4">Core Services</h2>
+            <h2 className="text-4xl md:text-5xl font-serif mb-4">
+              Core Services
+            </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive design and renovation solutions tailored to your needs.
+              Comprehensive design and renovation solutions tailored to your
+              needs.
             </p>
           </div>
 
@@ -224,7 +250,17 @@ export default function Home() {
                 <div className="h-48 overflow-hidden relative">
                   <div className="absolute inset-0 bg-primary/10 group-hover:bg-primary/0 transition-colors z-10" />
                   <img
-                    src={i === 0 ? livingCat : i === 1 ? officeCat : i === 2 ? renderImage : i === 3 ? kitchenImage : wallArt}
+                    src={
+                      i === 0
+                        ? livingCat
+                        : i === 1
+                          ? officeCat
+                          : i === 2
+                            ? renderImage
+                            : i === 3
+                              ? kitchenImage
+                              : wallArt
+                    }
                     alt={service.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
@@ -232,7 +268,7 @@ export default function Home() {
                     <service.icon className="h-5 w-5 text-primary" />
                   </div>
                 </div>
-                
+
                 <div className="p-6">
                   <h3 className="text-xl font-serif font-medium mb-2 group-hover:text-primary transition-colors">
                     {service.title}
@@ -240,10 +276,13 @@ export default function Home() {
                   <p className="text-muted-foreground text-sm mb-4">
                     {service.description}
                   </p>
-                  
+
                   <div className="flex flex-wrap gap-2 mb-4">
                     {service.features.slice(0, 3).map((f) => (
-                      <span key={f} className="text-[10px] uppercase tracking-wider bg-secondary/10 px-2 py-1 rounded-sm text-foreground/70">
+                      <span
+                        key={f}
+                        className="text-[10px] uppercase tracking-wider bg-secondary/10 px-2 py-1 rounded-sm text-foreground/70"
+                      >
                         {f}
                       </span>
                     ))}
@@ -254,7 +293,10 @@ export default function Home() {
                     )}
                   </div>
 
-                  <Button variant="link" className="p-0 h-auto text-primary text-sm font-medium group-hover:underline decoration-primary/50 underline-offset-4">
+                  <Button
+                    variant="link"
+                    className="p-0 h-auto text-primary text-sm font-medium group-hover:underline decoration-primary/50 underline-offset-4"
+                  >
                     Learn More <ArrowRight className="ml-1 h-3 w-3" />
                   </Button>
                 </div>
@@ -269,7 +311,7 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center mb-12 text-center">
             <h2 className="text-4xl font-serif mb-8">Our Projects</h2>
-            
+
             {/* Category Filter */}
             <div className="flex flex-wrap justify-center gap-2 mb-8">
               {portfolioCategories.map((cat) => (
@@ -280,7 +322,7 @@ export default function Home() {
                     "px-4 py-2 rounded-full text-sm transition-all duration-300",
                     activeCategory === cat
                       ? "bg-primary text-white shadow-md"
-                      : "bg-secondary/10 text-foreground/70 hover:bg-secondary/20"
+                      : "bg-secondary/10 text-foreground/70 hover:bg-secondary/20",
                   )}
                 >
                   {cat}
@@ -307,7 +349,7 @@ export default function Home() {
                       alt={project.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
-                    
+
                     {/* Always visible overlay (gradient) - Increased opacity for better text visibility */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 flex flex-col justify-end p-6">
                       <span className="text-primary text-xs font-bold uppercase tracking-widest mb-1 drop-shadow-md">
@@ -317,7 +359,8 @@ export default function Home() {
                         {project.title}
                       </h3>
                       <div className="flex items-center gap-2 text-white text-sm font-medium drop-shadow-md">
-                        View Project <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        View Project{" "}
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
                   </div>
@@ -325,11 +368,11 @@ export default function Home() {
               ))}
             </AnimatePresence>
           </div>
-          
+
           <div className="text-center mt-12">
-             <Button variant="outline" size="lg" className="rounded-full px-8">
-               View All Projects
-             </Button>
+            <Button variant="outline" size="lg" className="rounded-full px-8">
+              View All Projects
+            </Button>
           </div>
         </div>
       </section>
@@ -337,7 +380,9 @@ export default function Home() {
       {/* 5. TESTIMONIAL SLIDER */}
       <section id="testimonials" className="py-24 bg-primary/5">
         <div className="container px-4 md:px-6">
-          <h2 className="text-center font-serif text-4xl mb-16">Client Testimonials</h2>
+          <h2 className="text-center font-serif text-4xl mb-16">
+            Client Testimonials
+          </h2>
 
           <Carousel className="w-full max-w-4xl mx-auto">
             <CarouselContent>
@@ -351,7 +396,15 @@ export default function Home() {
                         </div>
                         <div className="flex gap-1 mb-4 text-primary">
                           {[...Array(5)].map((_, i) => (
-                            <Star key={i} className={cn("h-4 w-4 fill-current", i < Math.floor(t.rating) ? "text-primary" : "text-muted")} />
+                            <Star
+                              key={i}
+                              className={cn(
+                                "h-4 w-4 fill-current",
+                                i < Math.floor(t.rating)
+                                  ? "text-primary"
+                                  : "text-muted",
+                              )}
+                            />
                           ))}
                         </div>
                         <p className="text-xl md:text-2xl font-serif italic text-foreground/80 mb-6 leading-relaxed">
@@ -359,7 +412,9 @@ export default function Home() {
                         </p>
                         <div>
                           <h4 className="font-bold">{t.name}</h4>
-                          <p className="text-sm text-muted-foreground">{t.role} • {t.projectType}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {t.role} • {t.projectType}
+                          </p>
                         </div>
                       </CardContent>
                     </Card>
@@ -381,63 +436,84 @@ export default function Home() {
               How It Works
             </span>
             <h2 className="text-4xl md:text-5xl font-serif mb-4">
-              Guiding You Through <br/> Our Design Process
+              Guiding You Through <br /> Our Design Process
             </h2>
           </div>
 
           <div className="relative max-w-7xl mx-auto">
             {/* Wavy Line SVG (Desktop) - Adjusted for 5 steps */}
-            <svg 
-              className="hidden lg:block absolute top-12 left-0 w-full h-[150px] -z-10 text-border" 
-              viewBox="0 0 1200 150" 
-              fill="none" 
+            {/* <svg
+              className="hidden lg:block absolute top-12 left-0 w-full h-[150px] -z-10 text-border"
+              viewBox="0 0 1200 150"
+              fill="none"
               preserveAspectRatio="none"
             >
-              <path 
-                d="M0,20 C100,20 100,130 240,130 C380,130 380,20 480,20 C580,20 580,130 720,130 C860,130 860,20 960,20 C1060,20 1060,130 1200,130" 
-                stroke="currentColor" 
-                strokeWidth="2" 
+              <path
+                d="M0,20 C100,20 100,130 240,130 C380,130 380,20 480,20 C580,20 580,130 720,130 C860,130 860,20 960,20 C1060,20 1060,130 1200,130"
+                stroke="currentColor"
+                strokeWidth="2"
                 strokeDasharray="8 8"
                 vectorEffect="non-scaling-stroke"
               />
-            </svg>
+            </svg> */}
+
+            <div className="hidden lg:block absolute top-[70px] left-[2%] right-[5%] h-[120px] z-0 pointer-events-none">
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 1000 100"
+                preserveAspectRatio="none"
+              >
+                <motion.path
+                  d="M0,50 C200,50 200,90 330,90 S500,10 660,10 S800,50 1000,50"
+                  fill="none"
+                  stroke="#74573e"
+                  strokeWidth="2"
+                  strokeDasharray="8 8"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 2, ease: "easeInOut" }}
+                />
+              </svg>
+            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 relative">
               {[
-                { 
-                  id: "01", 
-                  title: "Consultation", 
-                  desc: "Scheduling appointment with us is simple and the first step to your dream space.", 
+                {
+                  id: "01",
+                  title: "Consultation",
+                  desc: "Scheduling appointment with us is simple and the first step to your dream space.",
                   icon: Calendar,
-                  mt: "lg:mt-0" 
+                  mt: "lg:mt-0",
                 },
-                { 
-                  id: "02", 
-                  title: "Site Visit", 
-                  desc: "Our experts visit your location to measure and understand the spatial dynamics.", 
+                {
+                  id: "02",
+                  title: "Site Visit",
+                  desc: "Our experts visit your location to measure and understand the spatial dynamics.",
                   icon: MapPin,
-                  mt: "lg:mt-28" 
+                  mt: "lg:mt-28",
                 },
-                { 
-                  id: "03", 
-                  title: "Design & 3D", 
-                  desc: "We create detailed layouts and photorealistic 3D renders to visualize the outcome.", 
+                {
+                  id: "03",
+                  title: "Design & 3D",
+                  desc: "We create detailed layouts and photorealistic 3D renders to visualize the outcome.",
                   icon: PenTool,
-                  mt: "lg:mt-0" 
+                  mt: "lg:mt-0",
                 },
-                { 
-                  id: "04", 
-                  title: "Execution", 
-                  desc: "Our skilled craftsmen bring the approved design to life with precision and quality.", 
+                {
+                  id: "04",
+                  title: "Execution",
+                  desc: "Our skilled craftsmen bring the approved design to life with precision and quality.",
                   icon: Hammer,
-                  mt: "lg:mt-28" 
+                  mt: "lg:mt-28",
                 },
-                { 
-                  id: "05", 
-                  title: "Handover", 
-                  desc: "We deliver your finished space, clean, polished, and ready for you to enjoy.", 
+                {
+                  id: "05",
+                  title: "Handover",
+                  desc: "We deliver your finished space, clean, polished, and ready for you to enjoy.",
                   icon: Key,
-                  mt: "lg:mt-0" 
+                  mt: "lg:mt-0",
                 },
               ].map((step, i) => (
                 <div key={i} className={cn("flex flex-col relative", step.mt)}>
@@ -445,11 +521,11 @@ export default function Home() {
                   <div className="w-20 h-20 md:w-24 md:h-24 bg-primary rounded-xl flex items-center justify-center text-primary-foreground font-serif text-3xl md:text-4xl font-medium shadow-lg mb-6 z-10 mx-auto lg:mx-0">
                     {step.id}
                   </div>
-                  
+
                   {/* Content */}
                   <div className="text-center lg:text-left">
                     <h3 className="text-xl font-serif font-bold mb-3 flex items-center justify-center lg:justify-start gap-2">
-                       {step.title}
+                      {step.title}
                     </h3>
                     <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto lg:mx-0">
                       {step.desc}
@@ -466,28 +542,32 @@ export default function Home() {
       <section id="gallery" className="py-24 bg-background">
         <div className="container px-4 md:px-6">
           <h2 className="text-4xl font-serif text-center mb-12">Gallery</h2>
-          
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
             {galleryImages.map((img, i) => (
               <Dialog key={i}>
                 <DialogTrigger asChild>
-                  <div className={cn(
-                    "relative overflow-hidden rounded-lg cursor-zoom-in group",
-                    i === 0 || i === 4 ? "col-span-2 row-span-2" : "col-span-1 row-span-1"
-                  )}>
-                    <img 
-                      src={imageMap[img.src] || heroImage} 
+                  <div
+                    className={cn(
+                      "relative overflow-hidden rounded-lg cursor-zoom-in group",
+                      i === 0 || i === 4
+                        ? "col-span-2 row-span-2"
+                        : "col-span-1 row-span-1",
+                    )}
+                  >
+                    <img
+                      src={imageMap[img.src] || heroImage}
                       alt={img.alt}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
                   </div>
                 </DialogTrigger>
                 <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none shadow-none">
-                  <img 
-                    src={imageMap[img.src] || heroImage} 
+                  <img
+                    src={imageMap[img.src] || heroImage}
                     alt={img.alt}
-                    className="w-full h-full object-contain max-h-[90vh] rounded-md" 
+                    className="w-full h-full object-contain max-h-[90vh] rounded-md"
                   />
                 </DialogContent>
               </Dialog>
@@ -500,73 +580,95 @@ export default function Home() {
       <section id="contact" className="py-24 bg-secondary/5">
         <div className="container px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            
             {/* Contact Form */}
             <div className="space-y-8">
               <div>
                 <span className="text-primary text-xs font-bold uppercase tracking-widest mb-2 block">
                   Get in Touch
                 </span>
-                <h2 className="text-4xl font-serif mb-4">Let's Discuss Your Project</h2>
+                <h2 className="text-4xl font-serif mb-4">
+                  Let's Discuss Your Project
+                </h2>
                 <p className="text-muted-foreground">
-                  Fill out the form below or call us to schedule your free consultation.
+                  Fill out the form below or call us to schedule your free
+                  consultation.
                 </p>
               </div>
 
               <form className="space-y-4" onSubmit={handleWhatsAppRedirect}>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                     <label className="text-sm font-medium">Name</label>
-                     <Input 
-                       placeholder="John Doe" 
-                       value={formData.name}
-                       onChange={(e) => setFormData({...formData, name: e.target.value})}
-                       required
-                     />
+                    <label className="text-sm font-medium">Name</label>
+                    <Input
+                      placeholder="John Doe"
+                      value={formData.name}
+                      onChange={(e) =>
+                        setFormData({ ...formData, name: e.target.value })
+                      }
+                      required
+                    />
                   </div>
                   <div className="space-y-2">
-                     <label className="text-sm font-medium">Phone</label>
-                     <Input 
-                       placeholder="+91 98765 43210" 
-                       value={formData.phone}
-                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                       required
-                     />
+                    <label className="text-sm font-medium">Phone</label>
+                    <Input
+                      placeholder="+91 98765 43210"
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
+                      required
+                    />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Email</label>
-                  <Input 
-                    type="email" 
-                    placeholder="john@example.com" 
+                  <Input
+                    type="email"
+                    placeholder="john@example.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Message</label>
-                  <Textarea 
-                    placeholder="Tell us about your project requirements..." 
-                    className="min-h-[120px]" 
+                  <Textarea
+                    placeholder="Tell us about your project requirements..."
+                    className="min-h-[120px]"
                     value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
                   />
                 </div>
-                <Button type="submit" size="lg" className="w-full bg-primary text-white hover:bg-primary/90">
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full bg-primary text-white hover:bg-primary/90"
+                >
                   Send Message via WhatsApp
                 </Button>
               </form>
 
               <div className="flex items-center gap-4 pt-4">
-                <Button variant="outline" className="flex-1 gap-2 border-green-600 text-green-600 hover:bg-green-50" asChild>
-                  <a href={businessInfo.social.whatsapp} target="_blank" rel="noopener noreferrer">
+                <Button
+                  variant="outline"
+                  className="flex-1 gap-2 border-green-600 text-green-600 hover:bg-green-50"
+                  asChild
+                >
+                  <a
+                    href={businessInfo.social.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <MessageCircle className="h-4 w-4" /> WhatsApp Us
                   </a>
                 </Button>
                 <Button variant="outline" className="flex-1 gap-2" asChild>
-                   <a href={`tel:${businessInfo.phone}`}>
+                  <a href={`tel:${businessInfo.phone}`}>
                     <Phone className="h-4 w-4" /> Call Now
-                   </a>
+                  </a>
                 </Button>
               </div>
             </div>
@@ -581,21 +683,27 @@ export default function Home() {
                       <MapPin className="h-6 w-6 shrink-0 opacity-80" />
                       <div>
                         <p className="font-medium">Address</p>
-                        <p className="text-sm opacity-80 leading-relaxed">{businessInfo.address}</p>
+                        <p className="text-sm opacity-80 leading-relaxed">
+                          {businessInfo.address}
+                        </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <Phone className="h-6 w-6 shrink-0 opacity-80" />
                       <div>
                         <p className="font-medium">Phone</p>
-                        <p className="text-sm opacity-80">{businessInfo.phone}</p>
+                        <p className="text-sm opacity-80">
+                          {businessInfo.phone}
+                        </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <Mail className="h-6 w-6 shrink-0 opacity-80" />
                       <div>
                         <p className="font-medium">Email</p>
-                        <p className="text-sm opacity-80">{businessInfo.email}</p>
+                        <p className="text-sm opacity-80">
+                          {businessInfo.email}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -616,7 +724,6 @@ export default function Home() {
                 />
               </div>
             </div>
-
           </div>
         </div>
       </section>
