@@ -101,7 +101,7 @@ export default function Home() {
 
     const text = `*New Consultation Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Email:* ${email}\n*Message:* ${message}`;
     const encodedText = encodeURIComponent(text);
-    const whatsappUrl = `https://wa.me/919724599462?text=${encodedText}`;
+    const whatsappUrl = `https://wa.me/918109400689?text=${encodedText}`;
 
     window.open(whatsappUrl, "_blank");
   };
@@ -147,11 +147,7 @@ export default function Home() {
             <Button
               size="lg"
               className="rounded-full h-14 px-8 text-base bg-white text-black hover:bg-white/90 transition-all hover:scale-105"
-              onClick={() =>
-                document
-                  .getElementById("services")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
+              onClick={() => (window.location.href = "/services")}
             >
               Explore Services
             </Button>
