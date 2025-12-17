@@ -445,7 +445,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="relative max-w-7xl mx-auto">
+          <div className="relative max-w-7xl mx-auto overflow-hidden">
             {/* Wavy Line SVG (Desktop) - Adjusted for 5 steps */}
             {/* <svg
               className="hidden lg:block absolute top-12 left-0 w-full h-[150px] -z-10 text-border"
@@ -462,7 +462,7 @@ export default function Home() {
               />
             </svg> */}
 
-            <div className="hidden lg:block absolute top-[70px] left-[2%] right-[5%] h-[120px] z-0 pointer-events-none">
+            <div className="hidden lg:block absolute top-[70px] left-[2%] right-[5%] h-[120px] z-0 pointer-events-none w-[96%]">
               <svg
                 width="100%"
                 height="100%"
