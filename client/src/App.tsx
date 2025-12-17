@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Services from "@/pages/services";
 import Portfolio from "@/pages/portfolio";
 import About from "@/pages/about";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
 function Router() {
   return (
@@ -27,6 +28,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <FloatingWhatsApp />
       </TooltipProvider>
     </QueryClientProvider>
   );

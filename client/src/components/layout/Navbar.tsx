@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import logo from "@assets/generated_images/AtoZlogobold-removebg-preview.png";
+import logo from "@assets/generated_images/finalatozlogo-removebg-preview.png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -37,8 +37,8 @@ export function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
         isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-sm py-3 border-border/40"
-          : "bg-transparent py-6",
+          ? "bg-background/95 backdrop-blur-md shadow-sm py-2 border-border/40"
+          : "bg-transparent py-3",
       )}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
@@ -63,17 +63,17 @@ export function Navbar() {
           <img
             src={logo}
             alt="A to Z Home Decor & Home Solution Logo"
-            className="w-auto h-16 md:h-20 object-contain"
+            className="w-auto h-16 md:h-14 object-contain"
           />
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+        <div className="hidden text-lg lg:flex items-center gap-6 xl:gap-8">
           {/* Home */}
           <Link href="/">
             <a
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary relative group",
+                "text-lg font-medium transition-colors hover:text-primary relative group",
                 isScrolled ? "text-foreground" : "text-white",
               )}
             >
@@ -86,13 +86,18 @@ export function Navbar() {
           <DropdownMenu>
             <DropdownMenuTrigger
               className={cn(
-                "flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary outline-none",
+                "flex items-center gap-1 text-lg font-medium transition-colors hover:text-primary outline-none",
                 isScrolled ? "text-foreground" : "text-white",
               )}
             >
-              <Link href="/services">Services</Link> <ChevronDown className="h-3 w-3" />
+              <Link href="/services">Services</Link>
+              <ChevronDown className="h-3 w-3" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-48">
+
+            <DropdownMenuContent
+              align="start"
+              className="w-48 bg-white text-foreground shadow-lg border border-gray-200"
+            >
               <DropdownMenuItem asChild>
                 <Link href="/services">All Services</Link>
               </DropdownMenuItem>
@@ -115,13 +120,17 @@ export function Navbar() {
           <DropdownMenu>
             <DropdownMenuTrigger
               className={cn(
-                "flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary outline-none",
+                "flex items-center gap-1 text-lg font-medium transition-colors hover:text-primary outline-none",
                 isScrolled ? "text-foreground" : "text-white",
               )}
             >
-              <Link href="/portfolio">Portfolio</Link> <ChevronDown className="h-3 w-3" />
+              <Link href="/portfolio">Portfolio</Link>{" "}
+              <ChevronDown className="h-3 w-3" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-48">
+            <DropdownMenuContent
+              align="start"
+              className="w-48 bg-white text-foreground shadow-lg border border-gray-200"
+            >
               <DropdownMenuItem asChild>
                 <Link href="/portfolio">Featured Projects</Link>
               </DropdownMenuItem>
@@ -135,11 +144,12 @@ export function Navbar() {
           <DropdownMenu>
             <DropdownMenuTrigger
               className={cn(
-                "flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary outline-none",
+                "flex items-center gap-1 text-lg font-medium transition-colors hover:text-primary outline-none",
                 isScrolled ? "text-foreground" : "text-white",
               )}
             >
-              <Link href="/about">About</Link> <ChevronDown className="h-3 w-3" />
+              <Link href="/about">About</Link>{" "}
+              <ChevronDown className="h-3 w-3" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-48">
               <DropdownMenuItem asChild>

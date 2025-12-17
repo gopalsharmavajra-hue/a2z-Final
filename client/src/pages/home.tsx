@@ -5,6 +5,7 @@ import {
   useTransform,
   AnimatePresence,
 } from "framer-motion";
+
 import {
   ArrowRight,
   Check,
@@ -50,7 +51,7 @@ import {
 import { cn } from "@/lib/utils";
 
 // Import generated images
-import heroImage from "@assets/generated_images/luxury_living_room_hero.png";
+import heroImage from "@assets/generated_images/spacejoy-KSfe2Z4REEM-unsplash.jpg";
 import diningImage from "@assets/generated_images/dining_room_parallax.png";
 import interiorImage from "@assets/generated_images/interior_design_service.png";
 import kitchenImage from "@assets/generated_images/modular_kitchen_service.png";
@@ -60,6 +61,7 @@ import kitchenCat from "@assets/generated_images/kitchen_category.png";
 import bedroomCat from "@assets/generated_images/bedroom_category.png";
 import officeCat from "@assets/generated_images/office_category.png";
 import wallArt from "@assets/generated_images/wall_art_deco.png";
+import { link } from "fs";
 
 // Map image keys to imports
 const imageMap: Record<string, string> = {
@@ -289,12 +291,14 @@ export default function Home() {
                     )}
                   </div>
 
-                  <Button
-                    variant="link"
-                    className="p-0 h-auto text-primary text-sm font-medium group-hover:underline decoration-primary/50 underline-offset-4"
-                  >
-                    Learn More <ArrowRight className="ml-1 h-3 w-3" />
-                  </Button>
+                  <a href="/services">
+                    <Button
+                      variant="link"
+                      className="p-0 h-auto text-primary text-sm font-medium group-hover:underline decoration-primary/50 underline-offset-4"
+                    >
+                      Learn More <ArrowRight className="ml-1 h-3 w-3" />
+                    </Button>
+                  </a>
                 </div>
               </motion.div>
             ))}
@@ -348,16 +352,19 @@ export default function Home() {
 
                     {/* Always visible overlay (gradient) - Increased opacity for better text visibility */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 flex flex-col justify-end p-6">
-                      <span className="text-primary text-xs font-bold uppercase tracking-widest mb-1 drop-shadow-md">
+                      <span className="text-white text-xs font-bold uppercase tracking-widest mb-1 drop-shadow-md">
                         {project.category}
                       </span>
                       <h3 className="text-white text-xl font-serif mb-2 drop-shadow-md">
                         {project.title}
                       </h3>
-                      <div className="flex items-center gap-2 text-white text-sm font-medium drop-shadow-md">
-                        View Project{" "}
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </div>
+
+                      {/* <div className="flex items-center gap-2 text-white text-sm font-medium drop-shadow-md">
+                        <a href="/portfolio">
+                          View Project{" "}
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </a>
+                      </div> */}
                     </div>
                   </div>
                 </motion.div>
@@ -366,9 +373,11 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12">
-            <Button variant="outline" size="lg" className="rounded-full px-8">
-              View All Projects
-            </Button>
+            <a href="/portfolio">
+              <Button variant="outline" size="lg" className="rounded-full px-8">
+                View All Projects
+              </Button>
+            </a>
           </div>
         </div>
       </section>
@@ -654,7 +663,7 @@ export default function Home() {
                   asChild
                 >
                   <a
-                    href={businessInfo.social.whatsapp}
+                    href="https://wa.me/918109400689"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
