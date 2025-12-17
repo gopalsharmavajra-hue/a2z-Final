@@ -109,7 +109,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
       <Navbar />
 
       {/* 1. HERO SECTION */}
@@ -389,7 +389,7 @@ export default function Home() {
             Client Testimonials
           </h2>
 
-          <Carousel className="w-full max-w-4xl mx-auto">
+          <Carousel className="w-full max-w-4xl mx-auto px-4 md:px-12">
             <CarouselContent>
               {testimonials.map((t, i) => (
                 <CarouselItem key={i}>
@@ -427,8 +427,8 @@ export default function Home() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex bg-background border-none hover:bg-primary hover:text-white" />
-            <CarouselNext className="hidden md:flex bg-background border-none hover:bg-primary hover:text-white" />
+            <CarouselPrevious className="hidden md:flex bg-background border-none hover:bg-primary hover:text-white left-0" />
+            <CarouselNext className="hidden md:flex bg-background border-none hover:bg-primary hover:text-white right-0" />
           </Carousel>
         </div>
       </section>

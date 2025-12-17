@@ -37,7 +37,7 @@ export default function Portfolio() {
     : featuredProjects.filter(p => p.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
       <Navbar />
       
       {/* Header */}

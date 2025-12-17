@@ -12,7 +12,7 @@ import officeCat from "@assets/generated_images/office_category.png";
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
       <Navbar />
       
       {/* Header */}

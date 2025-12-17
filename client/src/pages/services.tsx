@@ -23,7 +23,7 @@ const imageMap: Record<string, string> = {
 
 export default function Services() {
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
       <Navbar />
       
       {/* Header */}
