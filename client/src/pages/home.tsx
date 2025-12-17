@@ -48,6 +48,7 @@ import {
   workflowSteps,
   galleryImages,
 } from "@/lib/data";
+import { blogPosts } from "@/lib/blog-data";
 import { cn } from "@/lib/utils";
 
 // Import generated images
@@ -581,8 +582,66 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. CONTACT SECTION */}
-      <section id="contact" className="py-24 bg-secondary/5">
+      {/* 8. BLOG SECTION */}
+      <section id="blog" className="py-24 bg-secondary/5">
+        <div className="container px-4 md:px-6">
+          <div className="text-center mb-16">
+            <span className="text-primary text-xs font-bold uppercase tracking-widest mb-4 block">
+              Latest Insights
+            </span>
+            <h2 className="text-4xl md:text-5xl font-serif mb-4">
+              Design Trends & Tips
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Expert advice on interior design, renovation, and creating your dream home.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {blogPosts.map((post) => (
+              <motion.div
+                key={post.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -5 }}
+                className="bg-background rounded-xl overflow-hidden border border-border/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full"
+              >
+                <div className="h-48 overflow-hidden relative">
+                  <img
+                    src={imageMap[post.image] || heroImage}
+                    alt={post.title}
+                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                  />
+                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-foreground shadow-sm">
+                    {post.date}
+                  </div>
+                </div>
+                <div className="p-6 flex flex-col flex-grow">
+                  <h3 className="text-xl font-serif font-medium mb-3 line-clamp-2 hover:text-primary transition-colors">
+                    <a href={`/blog/${post.slug}`}>{post.title}</a>
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-6 line-clamp-3 flex-grow">
+                    {post.excerpt}
+                  </p>
+                  <a href={`/blog/${post.slug}`} className="mt-auto">
+                    <Button 
+                      variant="outline" 
+                      className="w-full justify-between group hover:bg-primary hover:text-white border-primary/20"
+                    >
+                      Read More 
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Button>
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. CONTACT SECTION */}
+      <section id="contact" className="py-24 bg-background">
         <div className="container px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
