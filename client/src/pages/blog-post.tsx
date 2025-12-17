@@ -101,7 +101,7 @@ export default function BlogPost() {
           </div>
 
           <div 
-            className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-primary hover:prose-a:text-primary/80 prose-strong:text-foreground/90"
+            className="prose prose-base md:prose-lg max-w-none prose-headings:font-serif prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-primary hover:prose-a:text-primary/80 prose-strong:text-foreground/90"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </motion.article>

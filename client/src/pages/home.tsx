@@ -130,13 +130,13 @@ export default function Home() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-6">
+            <h1 className="font-serif text-4xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] mb-6">
               Modern Interiors <br />
               <span className="italic font-light">
                 Designed for Better Living
               </span>
             </h1>
-            <p className="text-lg md:text-xl font-light tracking-wide uppercase opacity-90 mb-8">
+            <p className="text-base md:text-xl font-light tracking-wide uppercase opacity-90 mb-8 max-w-[90%] mx-auto">
               Residential • Commercial • 3D Visualization • Renovation
             </p>
           </motion.div>

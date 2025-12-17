@@ -63,7 +63,7 @@ export function Navbar() {
           <img
             src={logo}
             alt="A to Z Home Decor & Home Solution Logo"
-            className="w-auto h-16 md:h-14 object-contain"
+            className="w-auto h-12 md:h-14 object-contain"
           />
         </Link>
 

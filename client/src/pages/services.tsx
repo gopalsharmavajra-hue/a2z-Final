@@ -39,7 +39,7 @@ export default function Services() {
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-serif text-5xl md:text-6xl font-medium mb-4"
+            className="font-serif text-4xl md:text-6xl font-medium mb-4"
           >
             Our Services
           </motion.h1>
@@ -65,9 +65,9 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className={`flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
+                className={`flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 md:gap-12 items-center`}
               >
-                <div className="flex-1 w-full h-[400px] rounded-2xl overflow-hidden relative group">
+                <div className="flex-1 w-full h-[300px] md:h-[400px] rounded-2xl overflow-hidden relative group">
                   <img 
                     src={i === 0 ? livingCat : i === 1 ? officeCat : i === 2 ? renderImage : i === 3 ? kitchenImage : wallArt}
                     alt={service.title}
