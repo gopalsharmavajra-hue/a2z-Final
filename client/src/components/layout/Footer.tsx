@@ -8,6 +8,9 @@ import {
   Phone,
   Twitter,
 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
+import logo from "@assets/generated_images/fab_icon__3_-removebg-preview.png";
 
 export function Footer() {
   return (
@@ -16,12 +19,18 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
           <div className="space-y-6">
-            <div>
-              <h3 className="font-serif text-2xl font-bold">A to Z</h3>
-              <p className="text-[0.6rem] uppercase tracking-widest opacity-70">
-                Home Décor & Home Solution
-              </p>
-            </div>
+            <Link
+              href="/"
+              className="flex flex-col items-center gap-1 bg-white"
+            >
+              {/* Logo Image */}
+              <img
+                src={logo}
+                alt="A to Z Home Decor & Home Solution Logo"
+                className="w-auto h-12 md:h-14 object-cover"
+              />
+            </Link>
+
             <p className="text-white/70 text-sm leading-relaxed max-w-xs">
               Modern Interiors Designed for Better Living. Transforming spaces
               into timeless experiences.
@@ -93,7 +102,7 @@ export function Footer() {
               <a href="/services">
                 <li className="mb-2">Commercial Interiors</li>
               </a>
-              <a href="/services" >
+              <a href="/services">
                 <li className="mb-2">3D Visualization</li>
               </a>
               <a href="/services">
@@ -126,14 +135,11 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
-         
           <p>
             © {new Date().getFullYear()} A to Z Home Decor. All rights
             reserved.
           </p>
-          <p>
-            Made with ❤️ By UDM Techno
-          </p>
+          <p>Made with ❤️ By UDM Techno</p>
         </div>
       </div>
     </footer>

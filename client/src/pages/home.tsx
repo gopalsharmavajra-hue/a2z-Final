@@ -55,12 +55,12 @@ import { cn } from "@/lib/utils";
 import heroImage from "@assets/generated_images/spacejoy-KSfe2Z4REEM-unsplash.jpg";
 import diningImage from "@assets/generated_images/dining_room_parallax.png";
 import interiorImage from "@assets/generated_images/interior_design_service.png";
-import kitchenImage from "@assets/generated_images/modular_kitchen_service.png";
+import kitchenImage from "@assets/generated_images/21.png";
 import renderImage from "@assets/generated_images/3d_visualization_service.png";
 import livingCat from "@assets/generated_images/living_room_category.png";
 import kitchenCat from "@assets/generated_images/kitchen_category.png";
 import bedroomCat from "@assets/generated_images/bedroom_category.png";
-import officeCat from "@assets/generated_images/office_category.png";
+import officeCat from "@assets/generated_images/23.jpg";
 import wallArt from "@assets/generated_images/wall_art_deco.png";
 import { link } from "fs";
 
@@ -593,50 +593,72 @@ export default function Home() {
               Design Trends & Tips
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Expert advice on interior design, renovation, and creating your dream home.
+              Expert advice on interior design, renovation, and creating your
+              dream home.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.map((post) => (
-              <motion.div
-                key={post.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -5 }}
-                className="bg-background rounded-xl overflow-hidden border border-border/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full"
-              >
-                <div className="h-48 overflow-hidden relative">
-                  <img
-                    src={imageMap[post.image] || heroImage}
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-                  />
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-foreground shadow-sm">
-                    {post.date}
-                  </div>
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-serif font-medium mb-3 line-clamp-2 hover:text-primary transition-colors">
-                    <a href={`/blog/${post.slug}`}>{post.title}</a>
-                  </h3>
-                  <p className="text-muted-foreground text-sm mb-6 line-clamp-3 flex-grow">
-                    {post.excerpt}
-                  </p>
-                  <a href={`/blog/${post.slug}`} className="mt-auto">
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-between group hover:bg-primary hover:text-white border-primary/20"
-                    >
-                      Read More 
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Button>
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full max-w-6xl mx-auto"
+          >
+            <CarouselContent className="-ml-4">
+              {blogPosts.map((post) => (
+                <CarouselItem
+                  key={post.id}
+                  className="pl-4 md:basis-1/2 lg:basis-1/3 h-full"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    whileHover={{ y: -5 }}
+                    className="bg-background rounded-xl overflow-hidden border border-border/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full"
+                  >
+                    <div className="h-48 overflow-hidden relative">
+                      <img
+                        src={imageMap[post.image] || heroImage}
+                        alt={post.title}
+                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                      />
+                      <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-foreground shadow-sm">
+                        {post.date}
+                      </div>
+                    </div>
+                    <div className="p-6 flex flex-col flex-grow">
+                      <h3 className="text-xl font-serif font-medium mb-3 line-clamp-2 hover:text-primary transition-colors">
+                        <a href={`/blog/${post.slug}`}>{post.title}</a>
+                      </h3>
+                      <p className="text-muted-foreground text-sm mb-6 line-clamp-3 flex-grow">
+                        {post.excerpt}
+                      </p>
+                      <a href={`/blog/${post.slug}`} className="mt-auto">
+                        <Button
+                          variant="outline"
+                          className="w-full justify-between group hover:bg-primary hover:text-white border-primary/20"
+                        >
+                          Read More
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Button>
+                      </a>
+                    </div>
+                  </motion.div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex -left-12 bg-background border-primary/20 hover:bg-primary hover:text-white" />
+            <CarouselNext className="hidden md:flex -right-12 bg-background border-primary/20 hover:bg-primary hover:text-white" />
+
+            {/* Mobile Controls / Indicators could go here if needed, but swipe works naturally */}
+            <div className="md:hidden flex justify-center gap-2 mt-6">
+              <span className="text-xs text-muted-foreground">
+                Swipe to explore
+              </span>
+            </div>
+          </Carousel>
         </div>
       </section>
 

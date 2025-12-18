@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import logo from "@assets/generated_images/finalatozlogo-removebg-preview.png";
+import logo from "@assets/generated_images/fab_icon__3_-removebg-preview.png";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -74,7 +74,7 @@ export function Navbar() {
             <a
               className={cn(
                 "text-lg font-medium transition-colors hover:text-primary relative group",
-                isScrolled ? "text-foreground" : "text-white",
+                isScrolled ? "text-foreground" : "text-black",
               )}
             >
               Home
@@ -151,7 +151,10 @@ export function Navbar() {
               <Link href="/about">About</Link>{" "}
               <ChevronDown className="h-3 w-3" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-48">
+            <DropdownMenuContent
+              align="start"
+              className="w-48 bg-white text-foreground shadow-lg border border-gray-200"
+            >
               <DropdownMenuItem asChild>
                 <Link href="/about">Our Story</Link>
               </DropdownMenuItem>
