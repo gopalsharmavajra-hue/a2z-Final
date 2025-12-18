@@ -53,15 +53,15 @@ import { cn } from "@/lib/utils";
 
 // Import generated images
 import heroImage from "@assets/generated_images/spacejoy-KSfe2Z4REEM-unsplash.jpg";
-import diningImage from "@assets/generated_images/dining_room_parallax.png";
+import diningImage from "@assets/generated_images/16.png";
 import interiorImage from "@assets/generated_images/interior_design_service.png";
 import kitchenImage from "@assets/generated_images/21.png";
-import renderImage from "@assets/generated_images/3d_visualization_service.png";
-import livingCat from "@assets/generated_images/living_room_category.png";
+import renderImage from "@assets/generated_images/14.png";
+import livingCat from "@assets/generated_images/a to z  images site (1).png";
 import kitchenCat from "@assets/generated_images/kitchen_category.png";
-import bedroomCat from "@assets/generated_images/bedroom_category.png";
-import officeCat from "@assets/generated_images/23.jpg";
-import wallArt from "@assets/generated_images/wall_art_deco.png";
+import bedroomCat from "@assets/generated_images/a to z  images site (2).png";
+import officeCat from "@assets/generated_images/16.png";
+import wallArt from "@assets/generated_images/a to z  images site.png";
 import { link } from "fs";
 
 // Map image keys to imports
@@ -573,7 +573,7 @@ export default function Home() {
                   <img
                     src={imageMap[img.src] || heroImage}
                     alt={img.alt}
-                    className="w-full h-full object-contain max-h-[90vh] rounded-md"
+                    className="w-full h-full object-cover max-h-[90vh] rounded-md"
                   />
                 </DialogContent>
               </Dialog>

@@ -74,7 +74,7 @@ export function Navbar() {
             <a
               className={cn(
                 "text-lg font-medium transition-colors hover:text-primary relative group",
-                isScrolled ? "text-foreground" : "text-black",
+                isScrolled ? "text-foreground" : "text-white",
               )}
             >
               Home
