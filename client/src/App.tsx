@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Router as WouterRouter } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -10,8 +10,9 @@ import Portfolio from "@/pages/portfolio";
 import About from "@/pages/about";
 import BlogPost from "@/pages/blog-post";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { useHashLocation } from "@/hooks/use-hash-location";
 
-function Router() {
+function AppRouter() {
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -29,7 +30,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <WouterRouter hook={useHashLocation}>
+          <AppRouter />
+        </WouterRouter>
         <FloatingWhatsApp />
       </TooltipProvider>
     </QueryClientProvider>
