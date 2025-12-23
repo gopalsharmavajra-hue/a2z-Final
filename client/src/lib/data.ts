@@ -27,13 +27,13 @@ export const businessInfo = {
   phone: "+91 81094 00689",
   email: "atozhomedecorsolution@gmail.com",
   address:
-    "Shop No 17, First Floor, Gaur City Plaza, Gaur City 1, Greater Noida West, 201306",
+    "Shop No 17, First Floor, Gaur City Plaza, Gaur City 1, Greater Noida West, 201306 (Serving Indore & NCR)",
   mapsLink: "https://maps.google.com/?q=Gaur+City+Plaza+Greater+Noida",
   social: {
     instagram:
       "https://www.instagram.com/atozhomedecorhomesolution?igsh=ZDcyMmg5OHFpZDJ1",
     facebook: "https://www.facebook.com/profile.php?id=61585291226091",
-    whatsapp: "https://wa.me/+91 81094 00689",
+    whatsapp: "https://wa.me/+918109400689",
   },
   stats: [
     { label: "Years Experience", value: "10+" },
@@ -45,12 +45,12 @@ export const businessInfo = {
 
 export const companyOverview = {
   description:
-    "At A to Z Home Décor, we believe your space should tell your story. With over a decade of experience, we transform residential and commercial properties into stunning, functional environments. From concept to completion, we deliver premium interior solutions tailored to your unique lifestyle and needs.",
+    "At A to Z Home Décor, we believe your space should tell your story. As the Best Interior Designer in Indore and NCR, with over a decade of experience, we transform residential and commercial properties into stunning, functional environments. From concept to completion, we deliver premium interior solutions tailored to your unique lifestyle and needs.",
   features: [
     {
       title: "Experience",
       icon: Award,
-      description: "10+ years of excellence",
+      description: "10+ years of excellence in Indore",
     },
     {
       title: "Quality",
@@ -74,21 +74,21 @@ export const services = [
   {
     id: "residential",
     title: "Residential Interior Designing",
-    description: "Creating dream homes that reflect your personality.",
+    description: "Creating dream homes in Indore that reflect your personality.",
     features: [
-      "Living Room",
-      "Bedroom",
-      "Dining",
-      "Study",
-      "Kids Room",
-      "Modular Kitchen",
+      "Living Room Design",
+      "Bedroom Interiors",
+      "Dining Area",
+      "Study Room",
+      "Kids Room Decor",
+      "Modular Kitchens",
     ],
     icon: Home,
   },
   {
     id: "commercial",
     title: "Commercial Interiors",
-    description: "Productive and stylish workspaces for modern businesses.",
+    description: "Productive and stylish workspaces for modern businesses in Indore.",
     features: [
       "Office Interiors",
       "Workstations",
@@ -102,21 +102,21 @@ export const services = [
     id: "3d-visualization",
     title: "3D Visualization",
     description:
-      "See your space before we build it with photorealistic renders.",
+      "See your space before we build it with photorealistic 3D renders.",
     features: ["3D Renders", "Walkthroughs", "Graphics Motion"],
     icon: Box,
   },
   {
     id: "renovation",
     title: "Renovation Services",
-    description: "Breathe new life into your existing spaces.",
+    description: "Breathe new life into your existing spaces with expert renovation.",
     features: [
-      "Civil Changes",
-      "Electrical",
-      "Plumbing",
-      "Ceilings",
-      "Flooring",
-      "Walls",
+      "Civil Work Changes",
+      "Electrical Upgrades",
+      "Plumbing Services",
+      "False Ceilings",
+      "Flooring Installation",
+      "Wall Treatments",
     ],
     icon: Hammer,
   },
@@ -124,7 +124,7 @@ export const services = [
     id: "decor",
     title: "Décor & Enhancements",
     description: "The finishing touches that make a house a home.",
-    features: ["Texture Paint", "Mirrors", "Wallpapers", "Lighting"],
+    features: ["Texture Paint", "Mirrors", "Wallpapers", "Lighting Solutions"],
     icon: Palette,
   },
 ];
@@ -140,7 +140,7 @@ export const portfolioCategories = [
 export const featuredProjects = [
   {
     id: 1,
-    title: "Modern Minimalist Apartment",
+    title: "Modern Minimalist Apartment in Indore",
     category: "Residential",
     summary:
       "A clean, open-concept living space with warm wood accents and neutral tones.",
@@ -158,7 +158,7 @@ export const featuredProjects = [
     id: 3,
     title: "Tech Startup Hub",
     category: "Commercial",
-    summary: "Ergonomic and collaborative workspace design.",
+    summary: "Ergonomic and collaborative workspace design for a modern office.",
     imageKey: "office",
   },
   {
@@ -190,7 +190,7 @@ export const testimonials = [
     role: "Homeowner",
     projectType: "Full Home Interior",
     rating: 5,
-    text: "Absolutely delighted with the work! The team at A to Z transformed our living room into a masterpiece. Professional, timely, and great attention to detail.",
+    text: "Absolutely delighted with the work! The team at A to Z transformed our living room into a masterpiece. Best interior designer in Indore for sure.",
   },
   {
     name: "Priya Patel",
@@ -227,12 +227,12 @@ export const workflowSteps = [
 ];
 
 export const galleryImages = [
-  { src: "living", alt: "Modern Living Room" },
-  { src: "kitchen", alt: "Modular Kitchen" },
-  { src: "bedroom", alt: "Master Bedroom" },
-  { src: "office", alt: "Corporate Office" },
-  { src: "dining", alt: "Dining Area" },
-  { src: "wallArt", alt: "Wall Decor" },
-  { src: "hero", alt: "Luxury Interior" },
-  { src: "render", alt: "3D Visualization" },
+  { src: "living", alt: "Modern Living Room Design Indore" },
+  { src: "kitchen", alt: "Modular Kitchen Design Indore" },
+  { src: "bedroom", alt: "Master Bedroom Interior" },
+  { src: "office", alt: "Corporate Office Interior" },
+  { src: "dining", alt: "Luxury Dining Area" },
+  { src: "wallArt", alt: "Wall Decor and Art" },
+  { src: "hero", alt: "Luxury Interior Design" },
+  { src: "render", alt: "3D Interior Visualization" },
 ];

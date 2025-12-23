@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { Seo } from "@/components/Seo";
+import { pageSeo } from "@/lib/seo-data";
 
 // Import images
 import heroImage from "@assets/generated_images/luxury_living_room_hero.png";
@@ -38,6 +40,11 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
+      <Seo 
+        title={pageSeo.portfolio.title}
+        description={pageSeo.portfolio.description}
+        keywords={pageSeo.portfolio.keywords}
+      />
       <Navbar />
       
       {/* Header */}

@@ -7,6 +7,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { blogPosts } from "@/lib/blog-data";
 import { galleryImages } from "@/lib/data";
+import { Seo } from "@/components/Seo";
 
 // Import images for mapping
 import heroImage from "@assets/generated_images/spacejoy-KSfe2Z4REEM-unsplash.jpg";
@@ -53,6 +54,23 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
+      <Seo 
+        title={post.title}
+        description={post.excerpt}
+        keywords={[...post.tags, "Interior Design Blog", "Home Decor Tips"]}
+        type="article"
+        image={imageMap[post.image] || heroImage}
+        schema={{
+          "@type": "BlogPosting",
+          "headline": post.title,
+          "image": [imageMap[post.image] || heroImage],
+          "datePublished": post.date, // Format date if needed
+          "author": {
+            "@type": "Organization",
+            "name": "A to Z Home Décor"
+          }
+        }}
+      />
       <Navbar />
 
       <div className="pt-24 pb-16 px-4 md:px-6 container mx-auto max-w-4xl">

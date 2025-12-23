@@ -50,6 +50,8 @@ import {
 } from "@/lib/data";
 import { blogPosts } from "@/lib/blog-data";
 import { cn } from "@/lib/utils";
+import { Seo } from "@/components/Seo";
+import { pageSeo, businessSchema } from "@/lib/seo-data";
 
 // Import generated images
 import heroImage from "@assets/generated_images/spacejoy-KSfe2Z4REEM-unsplash.jpg";
@@ -111,6 +113,12 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
+      <Seo 
+        title={pageSeo.home.title}
+        description={pageSeo.home.description}
+        keywords={pageSeo.home.keywords}
+        schema={businessSchema}
+      />
       <Navbar />
 
       {/* 1. HERO SECTION */}

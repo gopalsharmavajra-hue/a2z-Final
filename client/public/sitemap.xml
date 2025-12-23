@@ -2,23 +2,86 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://atozhomedecors.com/</loc>
+    <lastmod>2023-12-23</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://atozhomedecors.com/services</loc>
-    <priority>0.9</priority>
+    <lastmod>2023-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://atozhomedecors.com/portfolio</loc>
+    <lastmod>2023-12-23</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://atozhomedecors.com/about</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://atozhomedecors.com/#contact</loc>
+    <lastmod>2023-12-23</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
- 
+  <url>
+    <loc>https://atozhomedecors.com/blog/best-interior-designer-indore</loc>
+    <lastmod>2023-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/modular-kitchen-designer-indore</loc>
+    <lastmod>2023-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/home-renovation-services-indore</loc>
+    <lastmod>2023-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/custom-furniture-maker-indore</loc>
+    <lastmod>2023-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/small-bedroom-interior-design-ideas</loc>
+    <lastmod>2024-01-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/modern-living-room-designs-indian-homes</loc>
+    <lastmod>2024-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/office-interior-design-trends-indore</loc>
+    <lastmod>2024-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/low-cost-interior-design-tips</loc>
+    <lastmod>2024-02-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/false-ceiling-designs-hall-bedroom</loc>
+    <lastmod>2024-02-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atozhomedecors.com/blog/vastu-tips-home-interiors</loc>
+    <lastmod>2024-02-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

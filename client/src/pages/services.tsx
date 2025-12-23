@@ -4,6 +4,8 @@ import { Footer } from "@/components/layout/Footer";
 import { services } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check } from "lucide-react";
+import { Seo } from "@/components/Seo";
+import { pageSeo } from "@/lib/seo-data";
 import heroImage from "@assets/generated_images/14.png";
 import interiorImage from "@assets/generated_images/interior_design_service.png";
 import kitchenImage from "@assets/generated_images/21.png";
@@ -24,6 +26,11 @@ const imageMap: Record<string, string> = {
 export default function Services() {
   return (
     <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
+      <Seo 
+        title={pageSeo.services.title}
+        description={pageSeo.services.description}
+        keywords={pageSeo.services.keywords}
+      />
       <Navbar />
 
       {/* Header */}

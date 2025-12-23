@@ -5,6 +5,8 @@ import { companyOverview, testimonials } from "@/lib/data";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Seo } from "@/components/Seo";
+import { pageSeo } from "@/lib/seo-data";
 
 // Import images
 import heroImage from "@assets/generated_images/luxury_living_room_hero.png";
@@ -13,6 +15,11 @@ import officeCat from "@assets/generated_images/office_category.png";
 export default function About() {
   return (
     <div className="min-h-screen bg-background font-sans overflow-x-hidden w-full">
+      <Seo 
+        title={pageSeo.about.title}
+        description={pageSeo.about.description}
+        keywords={pageSeo.about.keywords}
+      />
       <Navbar />
       
       {/* Header */}
