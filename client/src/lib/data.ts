@@ -26,8 +26,7 @@ export const businessInfo = {
   tagline: "Modern Interiors Designed for Better Living",
   phone: "+91 81094 00689",
   email: "atozhomedecorsolution@gmail.com",
-  address:
-    "Shop No 17, First Floor, Gaur City Plaza, Gaur City 1, Greater Noida West, 201306 (Serving Indore & NCR)",
+  address: "78/2, Baba Farid Nagar, Khajrana, Indore (M.P.)",
   mapsLink: "https://maps.google.com/?q=Gaur+City+Plaza+Greater+Noida",
   social: {
     instagram:
@@ -74,7 +73,8 @@ export const services = [
   {
     id: "residential",
     title: "Residential Interior Designing",
-    description: "Creating dream homes in Indore that reflect your personality.",
+    description:
+      "Creating dream homes in Indore that reflect your personality.",
     features: [
       "Living Room Design",
       "Bedroom Interiors",
@@ -88,7 +88,8 @@ export const services = [
   {
     id: "commercial",
     title: "Commercial Interiors",
-    description: "Productive and stylish workspaces for modern businesses in Indore.",
+    description:
+      "Productive and stylish workspaces for modern businesses in Indore.",
     features: [
       "Office Interiors",
       "Workstations",
@@ -109,7 +110,8 @@ export const services = [
   {
     id: "renovation",
     title: "Renovation Services",
-    description: "Breathe new life into your existing spaces with expert renovation.",
+    description:
+      "Breathe new life into your existing spaces with expert renovation.",
     features: [
       "Civil Work Changes",
       "Electrical Upgrades",
@@ -158,7 +160,8 @@ export const featuredProjects = [
     id: 3,
     title: "Tech Startup Hub",
     category: "Commercial",
-    summary: "Ergonomic and collaborative workspace design for a modern office.",
+    summary:
+      "Ergonomic and collaborative workspace design for a modern office.",
     imageKey: "office",
   },
   {
